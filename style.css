@@ -3,7 +3,9 @@
 @font-face { font-family: 'Rubik'; src: url('/fonts/rubik-500.woff') format('woff'); font-weight: 500 600; font-display: swap; }
 @font-face { font-family: 'Rubik'; src: url('/fonts/rubik-800.woff') format('woff'); font-weight: 700 800; font-display: swap; }
 :root {
-  --coral: #e84a2f;
+  --coral: #d03f26;
+  /* Links and outlined buttons: the coral above passes on paper; dark mode needs a lighter one. */
+  --link: #d03f26;
   --saffron: #f5b21b;
   --paper: #fcfaf7;
   --card: #ffffff;
@@ -14,6 +16,7 @@
 }
 @media (prefers-color-scheme: dark) {
   :root {
+    --link: #ff8f78;
     --paper: #1a1220;
     --card: #2a1e31;
     --ink: #f7f0ea;
@@ -82,7 +85,7 @@ main { width: 100%; max-width: 440px; }
   text-decoration: none;
   cursor: pointer;
 }
-.button.secondary { background: transparent; color: var(--coral); border: 1px solid var(--coral); margin-top: 10px; }
+.button.secondary { background: transparent; color: var(--link); border: 1px solid var(--coral); margin-top: 10px; }
 ul { padding-inline-start: 20px; margin: 0; color: var(--muted); }
 .note { font-size: 14px; color: var(--muted); text-align: center; margin: 10px 0 18px; }
 footer { margin-top: 24px; font-size: 13px; color: var(--muted); text-align: center; }
@@ -102,7 +105,7 @@ main.doc p, main.doc li { color: var(--ink); }
 main.doc ul { padding-inline-start: 22px; }
 main.doc li { margin-bottom: 6px; }
 main.doc hr { border: none; border-top: 1px solid var(--line); margin: 40px 0; }
-a { color: var(--coral); }
+a { color: var(--link); }
 footer a { color: inherit; }
 main.doc .note { text-align: start; margin: 0 0 18px; }
 main.doc ol { padding-inline-start: 22px; }
@@ -126,7 +129,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 .guest h2 { font-size: 26px; margin: 0 0 4px; }
 .guest .g-when { font-weight: 500; color: var(--ink); margin: 0 0 6px; }
 .guest .g-notes { white-space: pre-line; background: var(--paper); border-radius: 12px; padding: 10px 12px; color: var(--ink); }
-.guest .g-going { font-weight: 500; color: var(--coral); }
+.guest .g-going { font-weight: 500; color: var(--link); }
 .g-label { display: block; font-weight: 600; margin: 14px 0 6px; color: var(--ink); }
 .g-input { width: 100%; font: inherit; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); }
 .g-input:focus-visible { outline: 3px solid var(--saffron); outline-offset: 1px; }
