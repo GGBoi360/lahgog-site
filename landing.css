@@ -162,6 +162,11 @@ img { max-width: 100%; height: auto; }
 .gifts span { background: var(--lavender); color: var(--violet); border-radius: 999px; padding: 5px 12px; font-size: 14px; font-weight: 500; }
 
 /* together */
+/* What group chats do (2026-11-27): a light checked list above the example. */
+.chat-points { list-style: none; margin: 0 0 28px; padding: 0; display: grid; gap: 10px; max-width: 46em; font-size: 18px; }
+.chat-points li { position: relative; padding-inline-start: 32px; }
+.chat-points li::before { content: "✓"; position: absolute; inset-inline-start: 0; top: 3px; width: 22px; height: 22px; border-radius: 50%; background: var(--teal); color: #fff; font-size: 13px; font-weight: 800; display: grid; place-items: center; }
+.chat-points b { font-weight: 800; color: var(--teal-ink); }
 .together-grid { display: grid; gap: 18px; }
 @media (min-width: 900px) { .together-grid { grid-template-columns: 1fr 1fr; align-items: stretch; } }
 .event { background: var(--surface); border-radius: 26px; padding: 22px; display: grid; gap: 14px; align-content: start; }
