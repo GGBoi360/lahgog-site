@@ -146,6 +146,8 @@
 
   function nextYearly(b, t) {
     var start = b.calendar === 'hebrew' ? toHebrew(t).year : t.year;
+    // A date that starts years ahead starts from its own year (birthdays.ts firstOnOrAfter).
+    if (b.year !== undefined && b.year > start) start = b.year;
     for (var y = start; y <= start + 1; y++) {
       var date = yearlyIn(b, y);
       if (date && compare(date, t) >= 0) return { date: date, turning: b.year === undefined ? undefined : y - b.year };
