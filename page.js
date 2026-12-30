@@ -516,6 +516,7 @@
     const near = over * over * (3 - 2 * over);
     candle.style.setProperty('--burn', burn.toFixed(3));
     spark.classList.toggle('front', t < 1);
+    if (ridden === 0) spark.classList.remove('stained');
     const x = Math.max(17, Math.min(document.documentElement.clientWidth - 17, stand.x + (tip.x - stand.x) * near));
     const edge = Math.min(x, document.documentElement.clientWidth - x);
     const hop = t < 1 ? Math.sin(Math.PI * near) * 24 : Math.abs(Math.sin(ridden / 30)) * Math.min(20, speed * 2.2);
@@ -628,6 +629,8 @@
       setTimeout(() => {
         spark.classList.remove('scared');
         if (bites < 3) serve();
+        // It isn't a tidy eater; back on its candle it is clean again.
+        spark.classList.add('stained');
       }, 200);
     }, when));
     body.animate([{ translate: '0 0', easing: 'ease-out' }, { translate: high, offset: 0.1, easing: 'ease-in' }, { translate: there, offset: 0.2 }, { translate: there, offset: 0.78, easing: 'ease-out' }, { translate: high, offset: 0.89, easing: 'ease-in' }, { translate: '0 0' }], { duration: 2000 }).onfinish = () => {

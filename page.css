@@ -72,7 +72,8 @@ i[data-sign] { display: inline-block; width: 1.5em; vertical-align: -0.36em; fon
 [data-sign='spark'], [data-sign='hush'] { width: 1.35em; }
 .shut, .oh { display: none; }
 .ember { position: absolute; z-index: 1; left: 0; top: 0; width: 9px; height: 9px; margin: -4px; border-radius: 50% 50% 50% 0; background: #ffb52e; pointer-events: none; }
-.hat, .zzz { display: none; }
+.hat, .zzz, .stain { display: none; }
+.stained .stain { display: inline; }
 .dressed .hat { display: inline; }
 .asleep .open { display: none; }
 .asleep .shut { display: inline; }

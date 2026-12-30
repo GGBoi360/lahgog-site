@@ -157,7 +157,9 @@
   // What it wears once it has been caught three times, and how it sleeps.
   const HAT = `<g class="hat" transform="translate(1 -33) rotate(9)">${thin('<path d="M-10.500 1 -1-23Q0-25 1-23L10.500 1Q0 5-10.500 1Z" fill="url(#stripes)"/>')}${thin(dot(0, -24, 4, TWO))}</g>`;
   const ZZZ = '<g class="zzz" fill="#FFFFFF" stroke="#43102A" stroke-width="1.600" stroke-linejoin="round" paint-order="stroke"><path d="M16-31H23V-29L19.500-25H23V-23H16V-25L19.500-29H16Z"/><path d="M24-44H33V-41.500L28.500-36.500H33V-34H24V-36.500L28.500-41.500H24Z"/></g>';
-  const SPARK = `<svg viewBox="-22 -48 44 50" aria-hidden="true">${BODY}${FACE}${HAT}${ZZZ}</svg>`;
+  // Icing around its mouth, in the look's own color, after it ate the cake.
+  const STAIN = `<g class="stain">${thin('<path d="M4-7.600C6.200-9.200 9.600-8.600 9.400-6.200 9.300-4.300 7.400-4.700 6.600-3.600 5.500-2.200 3.200-3.200 3.600-5.200Z" fill="var(--s1)"/><circle cx="-5.400" cy="-5.400" r="1.500" fill="var(--s1)"/>')}<path d="M5.800-7.300Q7.300-7.900 8.300-7" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width=".7" stroke-linecap="round"/></g>`;
+  const SPARK = `<svg viewBox="-22 -48 44 50" aria-hidden="true">${BODY}${FACE}${STAIN}${HAT}${ZZZ}</svg>`;
   const HUSH = `<svg viewBox="-22 -48 44 50" aria-hidden="true">${BODY}${FACE}<g filter="url(#puffThin)"><path d="M1.500-1V-8" stroke="#FF9A3D" stroke-width="4.400" stroke-linecap="round"/></g></svg>`;
 
   window.LAHGOG_SIGNS = {
