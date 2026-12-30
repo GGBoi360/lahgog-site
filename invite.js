@@ -1,7 +1,7 @@
 /* eslint-disable */ // Written by tools/pages.mjs from content/app/invite.js: change it there.
 // The invite pages. Every link the app shares (src/features/sharing/inviteLinks.ts) lands on one of them when the app
 // didn't open it: /j/?c=<code> a chat, /i/?c=<code> an invite to the app, /f/?c=<code> a friend, /a?d=… an event,
-// /l?d=… a list, /c?d=… a live countdown (countdown.js). Each is a real file (j/index.html, a.html, …) so link previews
+// /j/?c=<code>&t=<token> a group that also takes birthdays of people without the app (group-birthdays.js), /l?d=… a list, /c?d=… a live countdown (countdown.js). Each is a real file (j/index.html, a.html, …) so link previews
 // get HTTP 200 and the page's own card; they all load this script, which draws the page. 404.html forwards the older
 // path forms (/j/<code>, /p/<token>, /g/<token>) to these files.
 // On a phone with the app (lahgog.app verified through /.well-known/assetlinks.json) the app opens instead and this
@@ -93,6 +93,7 @@
   $('text').textContent = KINDS[kind].text;
   $('invite').hidden = false;
   var play = storeLink(code ? '/' + kind + '/' + code : path + location.search);
+  var toStore = function () { if (android) setTimeout(function () { location.href = play; }, 1500); };
   $('play').href = play;
 
   // A chat invite (/j/) has no code to type since 2026-11-21 (migration 107: invites are links only, the app has no
@@ -113,8 +114,25 @@
     $('play').hidden = true;
     $('after').hidden = true;
     $('iosNote').hidden = false;
-  } else if (android) {
-    // Like most apps: straight on to the store after a moment to read what the invite is.
-    setTimeout(function () { location.href = play; }, 1500);
   }
+  // A group that takes birthdays here too: nobody is sent away to the store, there are two ways to choose from.
+  var token = kind === 'j' && /[?&]t=([0-9a-f]{24})(?:&|$)/.exec(location.search);
+  if (token) {
+    var script = document.createElement('script');
+    script.src = '/group-birthdays.js';
+    script.onload = function () {
+      var slot = document.createElement('section');
+      slot.className = 'card with-form';
+      window.LahgogGroupBirthdays.show(token[1], slot, function (name) {
+        $('title').textContent = name;
+        $('text').textContent = 'הוזמנת לקבוצה. באפליקציה רואים את כל ימי ההולדת, מקבלים תזכורות ומתכננים ביחד.';
+        $('invite').after(slot);
+      }, toStore);
+    };
+    script.onerror = toStore;
+    document.head.appendChild(script);
+    return;
+  }
+  // Like most apps: straight on to the store after a moment to read what the invite is.
+  toStore();
 })();

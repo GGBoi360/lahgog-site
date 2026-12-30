@@ -144,3 +144,10 @@ main:has(#answer:not([hidden])) .asking { display: none; }
 .added span { overflow-wrap: anywhere; min-width: 0; }
 .added button { flex: none; min-height: 44px; padding: 0 14px; border: 0; border-radius: 22px; background: none; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
 label small { font-size: inherit; font-weight: 400; }
+/* ---- a group's link that takes birthdays too (/j/) ---- */
+.links .with-form { margin-top: 26px; text-align: start; }
+.links .with-form h2 { font-size: 26px; }
+.links .with-form h2 + p { margin: 0 0 14px; }
+.links .with-form .added span { flex: 1; }
+.links .with-form .added button { padding: 0 8px; }
+.links .with-form .g-saved:empty { display: none; }
