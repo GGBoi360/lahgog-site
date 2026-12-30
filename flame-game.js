@@ -558,6 +558,7 @@
     var got = game.press(n);
     if (!got) return;
     var big = Math.max(21, Math.min(34, U * 0.17));
+    if (got.what === 'early') return float('מוקדם!', where_[0], where_[1] - U * 0.12, '#CFE6FF', big);
     if (got.what === 'miss') {
       flash[n] = now;
       shake = 9;
@@ -712,7 +713,7 @@
       day: today, points: game.points, candles: game.candles, level: game.level + 1, best: game.best, perfect: game.perfect, log: game.log,
       days: before && before.day === today - 1 ? before.days + 1 : 1,
       top: Math.max(game.points, before ? before.top : 0),
-      record: Boolean(before && game.points > before.top),
+      record: Boolean(before && game.points > before.top), post: 'wait',
     };
     write('flame', result);
     hud();
@@ -747,7 +748,7 @@
     } else $('total').textContent = nice(result.points);
     $('endTitle').textContent = fresh ? 'הזמן נגמר!' : 'המשחק שלכם היום';
     until();
-    table();
+    post().then(table);
   }
   var ticking = 0;
   function until() {
@@ -790,6 +791,24 @@
     return fetch(API + path, { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
       .then(function (r) { return r.json().then(function (data) { return { ok: r.ok, data: data }; }); });
   }
+  var GUEST = /^נר \d{4}$/; // whoever chose no nickname
+  var posting = Promise.resolve();
+  /** A finished game goes to the day's table without a name, once (the start screen says so). A name can be added after. */
+  function post() {
+    var mine = kept();
+    if (!mine || mine.day !== today || mine.post !== 'wait') return posting;
+    posting = ask('functions/v1/game-score', { day: mine.day, device: player(), name: null, log: mine.log }).then(function (r) {
+      // Refused is final; only a failed connection is worth another try.
+      if (r.data && r.data.status && r.data.status !== 'failed') posted();
+    }).catch(function () { /* the next time this page opens */ });
+    return posting;
+  }
+  function posted() {
+    var mine = kept();
+    if (!mine) return;
+    delete mine.post;
+    write('flame', mine);
+  }
   function empty(text) {
     $('empty').textContent = text;
     $('empty').hidden = !text;
@@ -803,7 +822,7 @@
       el.className = cell[2];
       li.appendChild(el);
     });
-    if (!one.mine && one.name !== '****') {
+    if (!one.mine && one.name !== '****' && !GUEST.test(one.name)) {
       var flag = document.createElement('button');
       flag.type = 'button';
       flag.setAttribute('aria-label', 'דיווח על הכינוי ' + one.name);
@@ -836,7 +855,8 @@
       empty(board.rows.length ? '' : canJoin ? 'עוד אין אף אחד בטבלה. תהיו הראשונים.' : 'עוד אין אף אחד בטבלה של היום.');
       $('mineNote').hidden = !board.mine;
       if (board.mine) $('mineText').textContent = 'מקום ' + board.mine.place + ' מתוך ' + board.players;
-      form(canJoin && !board.mine);
+      var guest = Boolean(board.mine) && GUEST.test(board.mine.name);
+      form(canJoin && (!board.mine || guest), guest);
     }).catch(function () {
       $('rows').textContent = '';
       empty('הטבלה לא נטענה. אפשר לנסות שוב עוד רגע.');
@@ -844,8 +864,9 @@
       $('mineNote').hidden = true;
     });
   }
-  function form(open) {
+  function form(open, guest) {
     $('nameForm').hidden = !open;
+    $('send').textContent = guest ? 'להחליף לכינוי' : 'להיכנס לטבלה';
     if (open && !$('nick').value) $('nick').value = read('nick') || '';
   }
   $('nameForm').addEventListener('submit', function (event) {
@@ -856,10 +877,11 @@
     if (name.length < 2) return bad('כתבו כינוי, לפחות שתי אותיות.');
     var mine = kept();
     $('send').disabled = true;
-    ask('functions/v1/game-score', { day: mine.day, device: player(), name: name, log: mine.log }).then(function (r) {
+    posting.then(function () { return ask('functions/v1/game-score', { day: mine.day, device: player(), name: name, log: mine.log }); }).then(function (r) {
       var status = r.data && r.data.status;
       if (status === 'saved') {
         write('nick', name);
+        posted();
         return table();
       }
       if (status === 'name') return bad('הכינוי הזה לא מתאים. אותיות, מספרים ורווחים, עד 16.');
@@ -871,21 +893,31 @@
   $('takeOff').addEventListener('click', function () { ask('rest/v1/rpc/remove_game_score', { p_game: 'flame', p_day: today, p_device: player() }).then(table, table); });
 
   // ---- sharing ----
+  /** A dare more than a report (owner, 2026-12-30), by the nickname the table took, if there is one. */
   function message() {
     var r = kept() || last_;
-    return 'לחגוג, יום ' + r.day + ' 🔥 ' + nice(r.points) + ' נקודות, שלב ' + r.level + '\nתצליחו יותר?\nhttps://lahgog.app/game#' + r.day + '-' + r.points;
+    var nick = read('nick');
+    return '🔥 חושבים שתנצחו ' + (nick ? 'את "' + nick + '"' : 'אותי') + '?\n' +
+      nice(r.points) + ' נקודות, שלב ' + r.level + ' ב"תופסים את הלהבה"\n' +
+      'המשחק של היום בלחגוג (יום ' + r.day + '):\nhttps://lahgog.app/game#' + r.day + '-' + r.points;
   }
+  function copied() {
+    if (!navigator.clipboard) return;
+    navigator.clipboard.writeText(message()).then(function () { $('copy').textContent = 'הועתק'; });
+  }
+  // The phone's own share sheet, with every app in it. Without one, the text is copied.
   $('share').addEventListener('click', function () {
+    if (!navigator.share) return copied();
+    navigator.share({ text: message() }).catch(function (e) { if (e.name !== 'AbortError') copied(); });
+  });
+  $('whatsapp').addEventListener('click', function () {
     var url = 'https://wa.me/?text=' + encodeURIComponent(message());
     var desktop = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
     var tab = desktop ? window.open(url, '_blank') : null;
     if (tab) tab.opener = null;
     else window.location.href = url;
   });
-  $('copy').addEventListener('click', function () {
-    if (!navigator.clipboard) return;
-    navigator.clipboard.writeText(message()).then(function () { $('copy').textContent = 'הועתק'; });
-  });
+  $('copy').addEventListener('click', copied);
 
   // ---- hands ----
   /** The candle a press means: the nearest one, from its foot to the flame on it. */

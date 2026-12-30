@@ -83,13 +83,15 @@
       var other = others[Math.floor(r[2] * others.length)];
       var start = game.tick + wait;
       var fly = now.fly;
-      var hop = { from: from, to: to, start: start, land: start + fly, trick: null, other: null, turn: null, out: null, leave: 0 };
+      var hop = { from: from, to: to, start: start, land: start + fly, trick: null, other: null, turn: null, out: null, leave: 0, early: false };
       var tricks = now.tricks;
       // Whoever is still on the first cake after a while meets the first trick there.
       if (!game.level && game.hops > 11 && !gentle) tricks = LEVELS[1].tricks;
-      if (tricks.length && game.hops > 0 && r[1] < 0.58) {
+      // Only the candle it stands on is left: it sets off to another and comes back, so it never hops in its place.
+      var home = to === from;
+      if (home || (tricks.length && game.hops > 0 && r[1] < 0.58)) {
         // A new trick is seen first when its cake begins.
-        hop.trick = game.hops === 1 ? now.tricks[now.tricks.length - 1] || 'feint' : tricks[Math.floor(r[3] * tricks.length)];
+        hop.trick = home ? 'feint' : game.hops === 1 ? now.tricks[now.tricks.length - 1] || 'feint' : tricks[Math.floor(r[3] * tricks.length)];
         if (hop.trick === 'feint') {
           // It is almost there, and turns to another.
           hop.other = other;
@@ -138,7 +140,7 @@
       var hop = game.hop;
       if (candle === hop.to && game.tick >= hop.land - EARLY) {
         var after = game.tick - hop.land;
-        var how = after <= 7 ? 'perfect' : after <= 17 ? 'great' : 'good';
+        var how = after <= 7 && !hop.early ? 'perfect' : after <= 17 ? 'great' : 'good';
         game.lit[candle] = true;
         game.candles++;
         game.run++;
@@ -160,6 +162,11 @@
         return { what: 'lit', how: how, worth: worth, times: times(game.run), whole: whole, gift: whole ? gift / RATE : 0 };
       }
       if (game.lit[candle] || (candle === hop.from && game.tick <= hop.start + LATE)) return null;
+      if (candle === hop.to) {
+        // The right one, too soon: nothing is lost, but this catch can't be perfect any more.
+        hop.early = true;
+        return { what: 'early' };
+      }
       var fooled = hop.trick === 'double' && candle === hop.other && game.tick >= hop.land - EARLY;
       var cost = (fooled ? 2 : 1) * RATE;
       game.misses++;
