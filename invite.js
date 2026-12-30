@@ -1,3 +1,4 @@
+/* eslint-disable */ // Written by tools/pages.mjs from content/app/invite.js: change it there.
 // The invite pages. Every link the app shares (src/features/sharing/inviteLinks.ts) lands on one of them when the app
 // didn't open it: /j/?c=<code> a chat, /i/?c=<code> an invite to the app, /f/?c=<code> a friend, /a?d=… an event,
 // /l?d=… a list, /c?d=… a live countdown (countdown.js). Each is a real file (j/index.html, a.html, …) so link previews
@@ -13,7 +14,7 @@
   var CODE = /^[A-HJKMNP-Z2-9]{8}$/;
   var KINDS = {
     j: { title: 'הוזמנת לצ׳אט', text: 'מזמינים אותך לצ׳אט בלחגוג.' },
-    i: { title: 'בואו לחגוג ביחד 🎉', text: 'קיבלת הזמנה להצטרף ללחגוג.' },
+    i: { title: 'בואו לחגוג ביחד', text: 'קיבלת הזמנה להצטרף ללחגוג.' },
     f: { title: 'בקשת חברות', text: 'מישהו רוצה להיות חברים בלחגוג.' },
     a: { title: 'אירוע שותף איתך', text: 'שיתפו איתך אירוע להוספה ללוח שלך בלחגוג.' },
     l: { title: 'רשימת ימי הולדת', text: 'שיתפו איתך ימי הולדת להוספה ללוח שלך בלחגוג.' },
@@ -21,7 +22,7 @@
   var PAGE =
     '<section class="card" id="invite" hidden>' +
     '<h2 id="title"></h2><p id="text"></p>' +
-    '<a class="button" id="play" href="' + STORE + '">להורדה מ-Google Play</a>' +
+    '<a class="get" id="play" href="' + STORE + '"><span class="puck"></span><b>להורדה מ-<bdi>Google Play</bdi></b></a>' +
     '<p class="note" id="after">אחרי ההתקנה ההזמנה תיפתח באפליקציה.</p>' +
     '<p class="note" id="iosNote" hidden>לחגוג זמינה כרגע לאנדרואיד.</p>' +
     '<div id="codeBox" hidden><p>או להקליד באפליקציה את הקוד:</p><div class="code" id="code"></div>' +
@@ -35,8 +36,8 @@
     '<div><span id="cdMinutes">00</span><small>דקות</small></div>' +
     '<div><span id="cdSeconds">00</span><small>שניות</small></div>' +
     '</div>' +
-    '<p class="today" id="cdToday" hidden>זה היום! 🎉</p>' +
-    '<a class="button" id="cdPlay" href="' + STORE + '">לחגוג ב-Google Play</a>' +
+    '<p class="today" id="cdToday" hidden>זה היום!</p>' +
+    '<a class="get" id="cdPlay" href="' + STORE + '"><span class="puck"></span><b>לחגוג ב-<bdi>Google Play</bdi></b></a>' +
     '<p class="note" id="cdNote">באפליקציה אפשר להוסיף את האירוע ללוח ולקבל תזכורת.</p>' +
     '</section>' +
     '<section class="card" id="missing" hidden>' +

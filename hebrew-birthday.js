@@ -1,3 +1,4 @@
+/* eslint-disable */ // Written by tools/pages.mjs from content/app/hebrew-birthday.js: change it there.
 // The Hebrew-birthday calculator (/hebrew-birthday, G5). Everything is computed in the browser with the same hebcal
 // function the app uses (HebrewCalendar.getBirthdayOrAnniversary: Adar in a leap year, the 30th of Cheshvan or
 // Kislev). The date lives in the address after "#", which browsers never send to a server.
@@ -30,7 +31,7 @@
   function midnight(d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
   function daysBetween(a, b) { return Math.round((midnight(b) - midnight(a)) / DAY); }
   function inDays(n) {
-    if (n === 0) return 'היום! 🎉';
+    if (n === 0) return 'היום!';
     if (n === 1) return 'מחר';
     if (n === 2) return 'מחרתיים';
     return 'בעוד ' + n + ' ימים';
@@ -124,7 +125,7 @@
     } else if (navigator.clipboard) {
       navigator.clipboard.writeText(url).then(function () {
         shareBtn.textContent = '✓ הקישור הועתק';
-        setTimeout(function () { shareBtn.textContent = '🔗 שיתוף'; }, 2500);
+        setTimeout(function () { shareBtn.textContent = 'שיתוף'; }, 2500);
       });
     }
   });

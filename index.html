@@ -1,25 +1,23 @@
-<!doctype html>
-<html lang="he" dir="rtl">
+<!DOCTYPE html>
+<html lang="he" dir="rtl" data-store="soon">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>לחגוג: כל ימי ההולדת והאירועים שלכם, עם AI שעוזר לתכנן</title>
-    <meta name="description" content="מתכננים מסיבה, יום הולדת או ארוחה משפחתית? מספרים ל-AI מה רוצים ומקבלים תוכנית: תאריכים, משימות, אורחים, תקציב וספקים. ולחגוג גם זוכרת את כל ימי ההולדת. הורדה חינם לאנדרואיד." />
-    <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#24152F" />
+    <title>לחגוג: אפליקציה לימי הולדת ואירועים, מהתזכורת ועד המסיבה</title>
+    <meta name="description" content="לחגוג זוכרת את ימי ההולדת בשבילכם, לפי התאריך הלועזי או העברי, מוצאת מתי כל החברים פנויים, ומתכננת איתכם כל אירוע: משימות, זמנים, תקציב והזמנות בקישור אחד. הורדה חינם לאנדרואיד." />
     <link rel="canonical" href="https://lahgog.app/" />
     <link rel="alternate" hreflang="he" href="https://lahgog.app/" />
     <link rel="alternate" hreflang="en" href="https://lahgog.app/en" />
     <link rel="alternate" hreflang="x-default" href="https://lahgog.app/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="לחגוג" />
-    <meta property="og:title" content="לחגוג: מהרעיון ועד המסיבה, בשיחה אחת" />
-    <meta property="og:description" content="תוכנית לאירוע עם AI, כלים למארגנים, צ׳אטים עם מי מגיע ומי מביא מה, ותזכורות לכל ימי ההולדת." />
+    <meta property="og:title" content="לחגוג: מהתזכורת ועד המסיבה" />
+    <meta property="og:description" content="זוכרת את ימי ההולדת, מוצאת מתי כולם פנויים ומתכננת איתכם כל אירוע." />
     <meta property="og:url" content="https://lahgog.app/" />
     <meta property="og:image" content="https://lahgog.app/og.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="לחגוג: מהרעיון ועד המסיבה, בשיחה אחת" />
+    <meta property="og:image:alt" content="לחגוג: מהתזכורת ועד המסיבה" />
     <meta property="og:locale" content="he_IL" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -28,9 +26,6 @@
     <link rel="icon" href="/icon-192.png" sizes="192x192" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <link rel="preload" href="/fonts/rubik-800.woff" as="font" type="font/woff" crossorigin />
-    <link rel="stylesheet" href="/landing.css" />
-    <link rel="stylesheet" href="/chrome.css" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -44,283 +39,231 @@
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "ILS" }
       }
     </script>
+    <meta name="theme-color" content="#FFF7F2" />
+    <link rel="preload" href="/fonts/fredoka-600.woff" as="font" type="font/woff" crossorigin />
+    <link rel="stylesheet" href="/page.css" />
+    <script src="/look.js"></script>
   </head>
   <body>
     <a class="skip" href="#main">דילוג לתוכן</a>
 
-    <div class="stage">
-      <!-- chrome:bar -->
-      <header class="sitebar">
-        <a class="sb-mark" href="/"><img src="/icon.svg" alt="" width="40" height="40" />לחגוג</a>
-        <nav class="sb-links" aria-label="ניווט"><a href="/hebrew-birthday">מחשבון יום הולדת עברי</a><a href="/collect">איסוף ימי הולדת</a><a class="sb-biz" href="https://lahgog.com">לעסקים</a></nav>
-        <details class="sb-menu"><summary aria-label="תפריט">☰</summary><nav class="sb-links" aria-label="ניווט"><a href="/hebrew-birthday">מחשבון יום הולדת עברי</a><a href="/collect">איסוף ימי הולדת</a><a class="sb-biz" href="https://lahgog.com">לעסקים</a></nav></details>
-        <a class="sb-lang" href="/en" lang="en" hreflang="en">English</a>
-        </header>
-      <!-- /chrome:bar -->
-      <section class="wrap hero" id="main">
-        <div>
-          <h1>כל ימי ההולדת והאירועים שלכם, במקום אחד.</h1>
-          <p class="lead">לחגוג זוכרת בשבילכם את כל מי שחשוב לכם, מתכננת איתכם כל אירוע בעזרת AI, ומחברת את כולם לחגוג ביחד.</p>
-          <div class="soon" role="status"><strong>בקרוב ב-<bdi>Google Play</bdi></strong><span>הורדה חינם, לאנדרואיד</span></div>
-        </div>
-        <div class="stack" aria-label="מה יש בלחגוג">
-          <figure class="shot"><img src="/shots/01-home.webp" alt="מסך הבית של לחגוג: יום ההולדת של היום למעלה, ומתחתיו האירועים הבאים עם התאריך העברי" width="600" height="1147" fetchpriority="high" /></figure>
-          <div class="snap s-remember"><b>🎂 יום ההולדת של דנה</b><span>בעוד 3 ימים, ביום שישי</span></div>
-          <div class="snap s-plan"><b>✨ יום הולדת 6 לנועה</b><span>6 מתוך 9 משימות</span><i class="prog"><i></i></i></div>
-          <div class="snap s-together"><b>ערב חברים</b><span>9 מגיעים, 2 עוד לא ענו</span></div>
-        </div>
-      </section>
-    </div>
+    <header class="bar">
+      <div class="mbar" aria-hidden="true"></div>
+      <div class="wrap">
+        <a class="mark" href="/"><img src="/icon.svg" alt="" width="36" height="36" />לחגוג</a>
+        <nav class="wide" aria-label="ניווט">
+          <a href="/hebrew-birthday">מחשבון יום הולדת עברי</a>
+          <a href="/collect">איסוף ימי הולדת</a>
+          <a href="https://lahgog.com/">לעסקים</a>
+        </nav>
+        <a class="fetch" href="https://play.google.com/store/apps/details?id=com.lahgog.app">הורדה</a>
+        <a class="lang" href="/en" lang="en" hreflang="en">English</a>
+        <details class="menu">
+          <summary aria-label="תפריט"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 7H20M4 12H20M4 17H20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" /></svg></summary>
+          <nav aria-label="תפריט">
+            <a href="/hebrew-birthday">מחשבון יום הולדת עברי</a>
+            <a href="/collect">איסוף ימי הולדת</a>
+            <a href="https://lahgog.com/">לעסקים</a>
+          </nav>
+        </details>
+      </div>
+      <div class="drip" aria-hidden="true"></div>
+      <div class="head" aria-hidden="true"></div>
+    </header>
 
-    <main>
-      <section class="band remember" aria-labelledby="remember-title">
-        <div class="wrap remember-grid">
-          <div>
-            <h2 id="remember-title">זוכרת בשבילכם.</h2>
-            <ul class="points">
-              <li><strong>תזכורות בזמן</strong><span>יום לפני וביום עצמו, או מתי שתבחרו, גם בלי אינטרנט.</span></li>
-              <li><strong>גם לפי התאריך העברי</strong><span>כולל אדר א׳ ואדר ב׳, ומי שנולד אחרי השקיעה.</span></li>
-              <li><strong>ווידג׳ט למסך הבית</strong><span>מי הבא בתור, בלי לפתוח את האפליקציה.</span></li>
-            </ul>
-            <div class="notif"><img src="/icon.svg" alt="" width="34" height="34" /><div><b>🎂 יום הולדת 22 של דנה</b><span>מחר</span></div></div>
-            <div class="notif"><img src="/icon.svg" alt="" width="34" height="34" /><div><b>🥂 10 שנים יחד: דנה ודניאל</b><span>היום 🎉</span></div></div>
-          </div>
-          <div class="cal" aria-label="היום בלוח השנה">
-            <div class="cal-posts" aria-hidden="true"><i></i><i></i></div>
-            <div class="cal-page">
-              <div class="cal-head" id="calWeekday">היום</div>
-              <div class="cal-day" id="calDay"></div>
-              <div class="cal-month" id="calMonth"></div>
-              <div class="cal-hebrew" id="calHebrew"></div>
+    <main id="main">
+      <section class="part g0 hero">
+        <div class="bits" aria-hidden="true"></div>
+        <div class="wrap row">
+          <div class="words">
+            <h1>מהתזכורת ועד המסיבה.</h1>
+            <p>לחגוג זוכרת את ימי ההולדת בשבילכם, עוזרת לקבוע עם חברים, ומתכננת איתכם כל אירוע.</p>
+            <p class="soon"><strong>בקרוב ב-<bdi>Google Play</bdi></strong><span>הורדה חינם, לאנדרואיד</span></p>
+            <div class="store">
+              <a class="get" href="https://play.google.com/store/apps/details?id=com.lahgog.app"><span class="puck"></span><span><b>להורדה מ-<bdi>Google Play</bdi></b>חינם, לאנדרואיד</span></a>
+              <p class="qr"><img src="/qr.svg" alt="קוד QR לדף האפליקציה ב-Google Play" width="176" height="176" /><span>או סרקו<br />עם הטלפון</span></p>
             </div>
-            <img class="cal-flame" src="/flame.svg" alt="" width="76" height="94" />
+          </div>
+          <div class="show stage" data-knot>
+            <button type="button" class="candle" id="candle" aria-label="לכבות את הנר"></button>
+            <div class="phone" role="img" aria-label="מסך האירועים באפליקציה: יום הולדת 30 של דנה בעוד 3 ימים, ערב חברים, ויום הולדת 60 של אבא">
+              <div class="screen">
+                <div class="ptop"><div class="mbar"></div><b>אירועים</b><span class="pedge"></span><span class="head"></span></div>
+                <div class="pcard">
+                  <span class="pmark"></span>
+                  <small>הבא בתור</small>
+                  <b>דנה חוגגת 30</b>
+                  <span class="pdays"><strong>3</strong> ימים</span>
+                  <span class="pbase"></span>
+                </div>
+                <div class="pweek" id="pweek"></div>
+                <div class="prow"><i data-sign="party"></i><span><b>ערב חברים</b>9 מגיעים</span></div>
+                <div class="prow"><i data-sign="cake"></i><span><b>אבא חוגג 60</b>בעוד 12 ימים</span></div>
+                <div class="prow"><i data-sign="rings"></i><span><b>יעל ונועם</b>10 שנים יחד</span></div>
+                <div class="ptabs"><b>אירועים</b><span>צ׳אטים</span><span>הגדרות</span></div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      <section class="band organize" aria-labelledby="organize-title">
+      <!-- Being reminded. -->
+      <section class="part g2 flip">
+        <div class="wrap row">
+          <div class="words">
+            <h2>בלי ״אוי, זה היה אתמול?״</h2>
+            <p>תזכורת בזמן שנוח לכם, לפי התאריך הלועזי או העברי. גם בלי אינטרנט, וגם בלי חשבון.</p>
+            <fieldset class="picks" id="when">
+              <legend>מתי להזכיר?</legend>
+              <label><input type="radio" name="when" value="7" /><span>שבוע לפני</span></label>
+              <label><input type="radio" name="when" value="1" checked /><span>יום לפני</span></label>
+              <label><input type="radio" name="when" value="0" /><span>ביום עצמו</span></label>
+            </fieldset>
+          </div>
+          <div class="show remind" data-knot>
+            <div class="push" data-perch aria-live="polite">
+              <img src="/icon.svg" alt="" width="44" height="44" />
+              <p><b><span id="noteTitle">מחר יום ההולדת של דנה</span> <i id="noteSign" data-sign="cake"></i></b><span id="noteText">חוגגת 30. כבר יש מתנה?</span></p>
+            </div>
+            <div class="widget">
+              <div>
+                <h3>מי הבא בתור?</h3>
+                <ul id="next"></ul>
+                <p>הווידג׳ט עונה ישר ממסך הבית.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Friends. -->
+      <section class="part g1">
+        <div class="wrap row">
+          <div class="words">
+            <h2>מתי כולם פנויים? סוף סוף יש תשובה.</h2>
+            <p>פותחים צ׳אט עם החברים, כל אחד מסמן מתי נוח לו, ורואים מיד מה מתאים. שם גם סוגרים מי מגיע ומי מביא מה.</p>
+            <p class="aside">מתכננים הפתעה? לחגוג תזהיר אתכם לפני שתצרפו בטעות את מי שמפתיעים <i data-sign="hush"></i></p>
+          </div>
+          <div class="show chat" data-knot>
+            <p class="say them" data-perch><b>דניאל</b>נו, מתי נפגשים כבר?</p>
+            <div class="grid mat">
+              <p id="gridHint">סמנו מתי אתם פנויים</p>
+              <div id="cells"></div>
+              <p class="best" id="best" role="status"></p>
+            </div>
+            <div class="mine">
+              <button type="button" class="say me" id="cake"><span id="cakeText">אני על העוגה</span> <i data-sign="slice"></i></button>
+              <p class="reacts" id="reacts" role="status"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Planning. -->
+      <section class="part g4 flip">
+        <div class="wrap row">
+          <div class="words">
+            <h2>יש לכם רעיון? הנה המסיבה.</h2>
+            <p>כותבים במשפט אחד מה בא לכם, וה-AI מחזיר משימות, זמנים ותקציב. אתם מחליטים מה נשאר.</p>
+            <fieldset class="picks tall" id="ideas">
+              <legend>נסו דוגמה:</legend>
+              <label><input type="radio" name="idea" value="0" checked /><span>יום הולדת 6 לנועה, בבית, 12 ילדים</span></label>
+              <label><input type="radio" name="idea" value="1" /><span>ערב חברים על הגג, 10 אנשים</span></label>
+              <label><input type="radio" name="idea" value="2" /><span>מסיבת הפתעה לדניאל, 30</span></label>
+            </fieldset>
+            <p class="aside">לא בקטע של AI? מכבים אותו בהגדרות ומתכננים לבד <i data-sign="spark"></i></p>
+          </div>
+          <div class="show plan" data-knot>
+            <div class="list mat" data-perch aria-live="polite">
+              <h3 id="planName"></h3>
+              <ul id="tasks"></ul>
+              <p><span>תקציב</span><b id="budget"></b></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Inviting. -->
+      <section class="part g3">
+        <div class="wrap row">
+          <div class="words">
+            <h2>קישור אחד, וכולם בפנים.</h2>
+            <p>האורחים עונים מהדפדפן, בלי להוריד אפליקציה ובלי להירשם. אתם רואים מי מגיע ומי עוד לא ענה.</p>
+          </div>
+          <div class="show invite" data-knot>
+            <div class="ticket mat" data-perch>
+              <div class="tmain">
+                <h3>ערב חברים על הגג</h3>
+                <p id="tdate"></p>
+                <div class="rsvp" role="group" aria-label="מגיעים?">
+                  <button type="button" data-go="1" aria-pressed="false">מגיעים</button>
+                  <button type="button" data-go="0" aria-pressed="false">לא הפעם</button>
+                </div>
+              </div>
+              <div class="tstub" role="status"><strong id="count">9</strong><span>מגיעים</span></div>
+            </div>
+            <ul class="faces" id="faces"><li><span>ד</span></li><li><span>נ</span></li><li><span>י</span></li><li><span>מ</span></li><li><span>ע</span></li></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- The small things, and the plain answers. -->
+      <section class="part g2 more">
         <div class="wrap">
-          <h2 id="organize-title">מתכננת איתכם.</h2>
-          <div class="planner">
+          <h2>והדברים הקטנים שעושים את היום.</h2>
+          <p class="try">לחצו עליהם.</p>
+          <ul class="things">
+            <li><button type="button" class="sign" data-sign="greeting" aria-label="להראות ברכה לדוגמה"></button><p><b>ברכה מוכנה</b><span role="status">קצרה, חמה או מצחיקה. בוחרים ושולחים.</span></p></li>
+            <li><button type="button" class="sign" data-sign="gift" aria-label="להראות רעיון למתנה"></button><p><b>רעיונות למתנה</b><span role="status">לפי מה שכתבתם על מי שחוגג.</span></p></li>
+            <li><button type="button" class="sign" data-sign="scan" aria-label="לצלם הזמנה לדוגמה"></button><p><b>מצילום לאירוע</b><span role="status">מצלמים הזמנה, והתאריך כבר ברשימה.</span></p></li>
+            <li><button type="button" class="sign" data-sign="hourglass" aria-label="להראות ספירה לאחור"></button><p><b>ספירה לאחור</b><span role="status">שולחים לכולם ומתרגשים יחד.</span></p></li>
+            <li><button type="button" class="sign" data-sign="receipt" aria-label="להראות חשבון לדוגמה"></button><p><b>מי שילם מה</b><span role="status">ואיך מתחשבנים בסוף, בלי מחשבון.</span></p></li>
+            <li><button type="button" class="sign" data-sign="cupcake" aria-label="להחליף את עיצוב העמוד"></button><p><b>עיצוב לפי מצב הרוח</b><span role="status">או בחרו טעם בתחתית המסך.</span></p></li>
+          </ul>
+
+          <div class="answers">
+            <h2>לפני שמתחילים</h2>
             <div>
-              <ol class="how">
-                <li><strong>מספרים מה רוצים</strong><span>במילים שלכם: מה, למי, ובערך מתי.</span></li>
-                <li><strong>עונים על שאלה או שתיים</strong><span>כמה אורחים, איפה, מה התקציב.</span></li>
-                <li><strong>מקבלים תוכנית</strong><span>אפשרויות תאריך, משימות ותקציב. שום דבר לא נשמר בלי שאישרתם.</span></li>
-              </ol>
-              <p class="intro">ואז כל הכלים של המארגנים במקום אחד. רק המארגנים רואים את התוכנית, ואפשר לצרף עד 9 חברים או להתחיל מתבנית לפי סוג האירוע.</p>
-            </div>
-            <div class="pair" aria-label="שיחת תכנון עם ה-AI באפליקציה">
-              <figure class="shot"><img src="/shots/14-plan-chat.webp" alt="שיחת תכנון: יום הולדת 6 לנועה בסוף נובמבר, בגינה, 15 ילדים. ה-AI מציע שלושה תאריכים שלא מתנגשים ביום ההולדת של יואב" width="600" height="1147" loading="lazy" /></figure>
-              <figure class="shot"><img src="/shots/15-plan-card.webp" alt="התוכנית שה-AI הציע: 10 משימות, מבחירת התאריך ועד סידור הגינה, תקציב, וכפתור ליצור את התוכנית" width="600" height="1147" loading="lazy" /></figure>
+              <details><summary>כמה זה עולה?</summary><p>ההורדה חינם. חלק מהעיצובים והתוספות בתשלום, כפי שמוצג באפליקציה לפני כל רכישה.</p></details>
+              <details><summary>צריך חשבון?</summary><p>הרשימה והתזכורות עובדות גם בלי חשבון, ונשמרות רק בטלפון. תוכניות, AI, חברים, צ׳אטים וגיבוי בענן צריכים חשבון.</p></details>
+              <details><summary>מה ה-AI רואה?</summary><p>רק מה שנדרש לבקשה, ורק כשמבקשים. שום דבר לא נשמר בלי שאישרתם, ואפשר לכבות אותו. הפרטים ב<a href="/privacy">מדיניות הפרטיות</a>.</p></details>
+              <details><summary>יש לאייפון?</summary><p>לחגוג זמינה כרגע לאנדרואיד.</p></details>
+              <details><summary>אפשר לסמוך על התאריכים העבריים?</summary><p>החישוב נעשה לפי הלוח העברי המקובל. במועדים שיש להם משמעות דתית, כמו אזכרה או בר מצווה, כדאי לאמת מול מקור מוסמך. אפשר לנסות ב<a href="/hebrew-birthday">מחשבון יום הולדת עברי</a>.</p></details>
             </div>
           </div>
-          <div class="bento">
-            <article class="tile t-guests">
-              <h3>רשימת אורחים שעובדת</h3>
-              <figure class="card-shot"><img src="/shots/17-guests-crop.webp" alt="רשימת האורחים של התוכנית: 27 מגיעים, אחד אולי, מספר לאולם 27 עד 29, ושורות לפי שם או לפי מספר, כמו כיתה א׳2 עם 22 אנשים" width="600" height="726" loading="lazy" /></figure>
-              <p>מלווים, ילדים, צרכי אוכל וקבוצות כמו כיתה או משפחה, או רק מספר, כמו "כיתה א׳2: 22". אפשר להדביק רשימה מוכנה, ולחלק בין המארגנים את סבב הטלפונים.</p>
-            </article>
-            <article class="tile t-timeline">
-              <h3>משימות לפי לוח זמנים</h3>
-              <ol class="steps">
-                <li><small>3 שבועות לפני</small>להזמין מקום</li>
-                <li><small>שבועיים לפני</small>לשלוח הזמנות</li>
-                <li><small>3 ימים לפני</small>לאשר מי מגיע</li>
-                <li><small>יום לפני</small>בלונים ועוגה</li>
-              </ol>
-              <p>המשימות זזות עם התאריך, וכל אחת אפשר להקצות למארגן אחר.</p>
-            </article>
-            <article class="tile t-budget">
-              <h3>תקציב: מתוכנן מול בפועל</h3>
-              <div class="money">
-                <span class="h"></span><span class="h">תכנון</span><span class="h">בפועל</span>
-                <span>מקום</span><span>₪1,200</span><span class="paid">₪1,100</span>
-                <span>הפעלה</span><span>₪900</span><span class="paid">₪900</span>
-                <span>עוגה</span><span>₪250</span><span class="paid">₪280</span>
-              </div>
-              <div class="bar" aria-hidden="true"><i></i></div>
-              <p>מי שילם מה, ואיך מתחשבנים בסוף.</p>
-            </article>
-            <article class="tile t-vendors">
-              <h3>ספקים ותשלומים</h3>
-              <div class="due">מקדמה למפעיל: <b>עד יום חמישי</b></div>
-              <p>הצעות מחיר, מקדמות, יתרות ושעת הגעה, עם תזכורת לפני כל תשלום.</p>
-            </article>
-            <article class="tile t-day">
-              <h3>סדר היום</h3>
-              <ul class="sched">
-                <li><b>16:00</b>קבלת פנים</li>
-                <li><b>16:30</b>הפעלה</li>
-                <li><b>17:30</b>עוגה ונרות</li>
-              </ul>
-              <p>מה קורה בכל שעה, ומי אחראי.</p>
-            </article>
-            <article class="tile t-team">
-              <h3>מארגנים יחד</h3>
-              <div class="faces" aria-hidden="true"><span style="background:#e84a2f">ד</span><span style="background:#7b4fd6">י</span><span style="background:#0f9f8f">מ</span></div>
-              <p>תזכורת אחת ביום לכל תוכנית: מה עוד פתוח, מי לא ענה, ומה צריך לשלם.</p>
-            </article>
-          </div>
         </div>
-      </section>
-
-      <section class="band ai" aria-labelledby="ai-title">
-        <div class="wrap">
-          <h2 id="ai-title">עוזרת להתכונן.</h2>
-          <p class="intro">מבקשים, והוא עושה. שום דבר לא נשמר בלי שאישרתם, ואפשר לכבות אותו בהגדרות.</p>
-          <div class="ai-grid">
-            <article class="ai-card">
-              <h3>משפט או צילום מסך, והאירוע מוכן</h3>
-              <div class="typed">יום הולדת לאבא ב-10.4</div>
-              <dl class="filled">
-                <dt>סוג</dt><dd>יום הולדת 🎂</dd>
-                <dt>מי</dt><dd>אבא</dd>
-                <dt>מתי</dt><dd>10 באפריל</dd>
-              </dl>
-              <p>משפט פשוט מתפרש גם בלי חשבון. עם חשבון, ה-AI קורא גם צילום של הזמנה או של צ׳אט.</p>
-            </article>
-            <article class="ai-card">
-              <h3>ברכה ברגע</h3>
-              <figure class="card-shot"><img src="/shots/10-wishes-crop.webp" alt="ברכות שה-AI כתב לסבתא רחל: קצרה בשורה אחת, וחמה ואישית, עם כפתורי וואטסאפ והעתקה" width="600" height="809" loading="lazy" /></figure>
-              <p>שלוש ברכות לבחירה, קצרה, חמה או מצחיקה, לשליחה בוואטסאפ.</p>
-            </article>
-            <article class="ai-card">
-              <h3>רעיונות למתנה</h3>
-              <figure class="card-shot"><img src="/shots/11-gifts-crop.webp" alt="רעיונות למתנה לסבתא רחל: עציץ עם פרח, ארוחת בוקר משותפת, אלבום תמונות משפחתי, כל אחד עם שמירה בהערות" width="600" height="809" loading="lazy" /></figure>
-              <p>חמישה רעיונות מתוך ההערות והתגיות שלכם, וכל אחד נשמר בלחיצה.</p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="band together" aria-labelledby="together-title">
-        <div class="wrap">
-          <h2 id="together-title">וחוגגים ביחד.</h2>
-          <p class="intro">צ׳אטים עם חברים ומשפחה, עם כל מה שצריך כדי לקבוע: הצבעה על תאריך, מי מגיע ומי מביא מה.</p>
-          <ul class="chat-points">
-            <li><b><bdi dir="ltr">@AI</bdi> בצ׳אט:</b> כותבים <bdi dir="ltr">@AI</bdi> בהודעה, והוא מציע תאריך, מקום ואירוע מוכן לכל הקבוצה.</li>
-            <li><b>קישור הזמנה אחד:</b> מצטרפים בלחיצה, ואפשר לקבוע שמנהל מאשר כל הצטרפות.</li>
-            <li><b>האירוע הבא נעוץ למעלה:</b> מי מגיע, מה חסר ועד מתי.</li>
-            <li><b>גם בלי האפליקציה:</b> אורחים עונים מקישור אם הם מגיעים.</li>
-            <li><b>לכל צ׳אט עיצוב משלו:</b> סקין, תמונה והודעות נעוצות.</li>
-          </ul>
-          <div class="together-grid">
-            <article class="event" aria-label="דוגמה לאירוע בצ׳אט">
-              <div class="event-head"><b>ערב חברים</b><span>הצבעה על תאריך</span></div>
-              <div class="votes">
-                <div><span>חמישי בערב</span><i style="width:85%"></i><span>7</span></div>
-                <div><span>שישי בצהריים</span><i style="width:40%"></i><span>3</span></div>
-              </div>
-              <div class="items"><span class="mine">עוגה: דנה</span><span>שתייה: דניאל</span><span>בלונים</span><span>צלחות</span></div>
-              <p>9 מגיעים. למי שעוד לא ענה אפשר לשלוח תזכורת בנגיעה.</p>
-            </article>
-            <article class="counter" id="hanukkah">
-              <h3>עד חנוכה</h3>
-              <p id="hanukkahDate"></p>
-              <div class="clock" id="hanukkahClock" aria-live="off">
-                <div><b id="hDays">0</b><small>ימים</small></div>
-                <div><b id="hHours">00</b><small>שעות</small></div>
-                <div><b id="hMinutes">00</b><small>דקות</small></div>
-                <div id="hSecondsBox"><b id="hSeconds">00</b><small>שניות</small></div>
-              </div>
-              <p class="today" id="hanukkahToday" hidden>חנוכה שמח! 🕎</p>
-              <p class="note">כל אירוע אפשר לשתף כספירה לאחור חיה כמו זו, שממשיכה לרוץ גם אצל מי שקיבל.</p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="band" aria-labelledby="skins-title">
-        <div class="wrap">
-          <h2 id="skins-title">עיצוב שמתאים לכם.</h2>
-          <p class="intro">העיצוב צובע את כל האפליקציה, כולל הווידג׳ט. חלק מהעיצובים בתשלום, וזה מוצג לפני כל רכישה.</p>
-          <div class="pair">
-            <figure class="shot"><img src="/shots/06-skin.webp" alt="האפליקציה בעיצוב עוגת קצפת: עוגה ופיזורי סוכריות מאחורי רשימת האירועים" width="600" height="1147" loading="lazy" /></figure>
-            <figure class="shot"><img src="/shots/04-skins.webp" alt="בחירת עיצוב: רשימה של עיצובים לפי קבוצות" width="600" height="1147" loading="lazy" /></figure>
-          </div>
-          <ul class="skins">
-            <li><i style="--sbg:#FCFAF7;--sac:#E84A2F"></i>קלאסי</li>
-            <li><i style="--sbg:#FBF6F9;--sac:#7A2E5C"></i>מלכה</li>
-            <li><i style="--sbg:#F3F6FF;--sac:#0E7490"></i>קוסמוס</li>
-            <li><i style="--sbg:#F7F5FF;--sac:#0F766E"></i>קסם</li>
-            <li><i style="--sbg:#F4F7F0;--sac:#3F6212"></i>דינוזאורים</li>
-            <li><i style="--sbg:#F4F6FA;--sac:#1E3A8A"></i>עיר הגיבורים</li>
-            <li><i style="--sbg:#F0F9FA;--sac:#0F766E"></i>מעמקים</li>
-            <li><i style="--sbg:#FFF0F7;--sac:#BE185D"></i>ורוד חגיגי</li>
-            <li><i style="--sbg:#FFFBEB;--sac:#B45309"></i>עוגת קצפת</li>
-            <li><i style="--sbg:#FFF7ED;--sac:#B91C1C"></i>בלונים</li>
-            <li><i style="--sbg:#FAFAF9;--sac:#7C3AED"></i>קונפטי</li>
-            <li><i style="--sbg:#F0F4FF;--sac:#1E3A8A"></i>חצות</li>
-            <li><i style="--sbg:#FBF5EE;--sac:#8A4F00"></i>ליקוי</li>
-            <li><i style="--sbg:#F0FDFF;--sac:#0E7490"></i>אוקיינוס</li>
-            <li><i style="--sbg:#F0FDF9;--sac:#047857"></i>יער</li>
-            <li><i style="--sbg:#FFFFFF;--sac:#000000"></i>ניגודיות גבוהה</li>
-          </ul>
-        </div>
-      </section>
-
-      <section class="band" aria-labelledby="privacy-title">
-        <div class="wrap">
-          <h2 id="privacy-title">הרשימה שלכם נשארת שלכם.</h2>
-          <ul class="facts">
-            <li>בלי חשבון, הרשימה והתזכורות נשמרות רק בטלפון.</li>
-            <li>בלי כלי מעקב, ובלי מכירה של מידע.</li>
-            <li>ה-AI פועל רק כשמבקשים ממנו, ואפשר לכבות אותו.</li>
-          </ul>
-          <a class="more" href="/privacy">למדיניות הפרטיות</a>
-        </div>
-      </section>
-
-      <section class="band" aria-labelledby="faq-title">
-        <div class="wrap faq">
-          <h2 id="faq-title">שאלות</h2>
-          <details>
-            <summary>כמה זה עולה?</summary>
-            <p>ההורדה חינם. חלק מהעיצובים והתוספות בתשלום, כפי שמוצג באפליקציה לפני כל רכישה.</p>
-          </details>
-          <details>
-            <summary>צריך חשבון?</summary>
-            <p>הרשימה והתזכורות עובדות גם בלי חשבון, בטלפון בלבד. תוכניות, AI, חברים, צ׳אטים וגיבוי בענן צריכים חשבון.</p>
-          </details>
-          <details>
-            <summary>האורחים צריכים את האפליקציה?</summary>
-            <p>לא. המארגנים שולחים לאורחים קישור, והם עונים בו אם יגיעו, בלי אפליקציה ובלי הרשמה. את רשימת האורחים מנהלים המארגנים.</p>
-          </details>
-          <details>
-            <summary>יש לאייפון?</summary>
-            <p>לחגוג זמינה כרגע לאנדרואיד.</p>
-          </details>
-          <details>
-            <summary>מה ה-AI רואה?</summary>
-            <p>רק מה שנדרש לבקשה, ורק כשמבקשים. לפני השימוש הראשון מוסבר מה נשלח. הפרטים ב<a href="/privacy#p6">מדיניות הפרטיות</a>.</p>
-          </details>
-          <details>
-            <summary>אפשר לסמוך על התאריכים העבריים?</summary>
-            <p>החישוב נעשה לפי הלוח העברי המקובל. במועדים שיש להם משמעות דתית, כמו אזכרה או בר מצווה, כדאי לאמת מול מקור מוסמך. אפשר לנסות כאן ב<a href="/hebrew-birthday">מחשבון יום הולדת עברי</a>.</p>
-          </details>
-        </div>
+        <div class="treat" id="treat" data-end aria-hidden="true"></div>
+        <div class="ground" aria-hidden="true"></div>
       </section>
     </main>
 
-    <section class="closing" aria-labelledby="closing-title">
+    <footer class="foot">
       <div class="wrap">
-        <h2 id="closing-title">האירוע הבא שלכם יכול להתחיל כבר עכשיו.</h2>
-        <div class="soon" role="status"><strong>בקרוב ב-<bdi>Google Play</bdi></strong><span>הורדה חינם, לאנדרואיד</span></div>
+        <p class="last">אז מה חוגגים קודם?</p>
+        <p class="soon"><strong>בקרוב ב-<bdi>Google Play</bdi></strong><span>הורדה חינם, לאנדרואיד</span></p>
+            <a class="get" href="https://play.google.com/store/apps/details?id=com.lahgog.app"><span class="puck"></span><span><b>להורדה מ-<bdi>Google Play</bdi></b>חינם, לאנדרואיד</span></a>
+        <nav aria-label="קישורים">
+          <a href="/hebrew-birthday">מחשבון יום הולדת עברי</a>
+          <a href="/collect">איסוף ימי הולדת</a>
+          <a href="https://lahgog.com/">לחגוג לעסקים</a>
+          <a href="/privacy">פרטיות</a>
+          <a href="/terms">תנאי שימוש</a>
+          <a href="/community">כללי הקהילה</a>
+          <a href="/accessibility">הצהרת נגישות</a>
+          <a href="/delete-account">מחיקת חשבון</a>
+          <a href="mailto:support@lahgog.app"><bdi>support@lahgog.app</bdi></a>
+        </nav>
+        <p class="legal"><bdi>Google Play</bdi> הוא סימן מסחרי של <bdi>Google LLC</bdi>.</p>
       </div>
-    </section>
+    </footer>
 
-    <!-- chrome:foot -->
-      <footer class="sitefoot" aria-label="קישורים">
-      <div class="sf-cols">
-      <div><h2>לחגוג</h2><ul><li><a href="/" aria-current="page">דף הבית</a></li><li><a href="/en" lang="en" hreflang="en">English</a></li><li><a href="mailto:support@lahgog.app">support@lahgog.app</a></li></ul></div>
-      <div><h2>כלים</h2><ul><li><a href="/hebrew-birthday">מחשבון יום הולדת עברי</a></li><li><a href="/collect">איסוף ימי הולדת</a></li></ul></div>
-      <div><h2>מידע</h2><ul><li><a href="/privacy">פרטיות</a></li><li><a href="/terms">תנאי שימוש</a></li><li><a href="/community">כללי הקהילה</a></li><li><a href="/accessibility">הצהרת נגישות</a></li><li><a href="/delete-account">מחיקת חשבון</a></li></ul></div>
-      <div><h2>לעסקים</h2><ul><li><a href="https://lahgog.com">לחגוג לעסקים</a></li><li><span>ספקים ומארגני אירועים</span></li></ul></div>
-      </div>
-      <p class="sf-base">לחגוג</p>
-      </footer>
-      <!-- /chrome:foot -->
-    <script src="/landing.js" defer></script>
+    <aside class="dock" id="dock" aria-label="עיצוב העמוד">
+      <button type="button" id="dockButton" aria-expanded="false" aria-controls="cups" aria-label="החלפת עיצוב"></button>
+      <fieldset class="cups" id="cups"><legend class="sr">עיצוב העמוד</legend></fieldset>
+    </aside>
+
+    <script src="/signs.js"></script>
+    <script src="/themes.js"></script>
+    <script src="/page.js"></script>
   </body>
 </html>

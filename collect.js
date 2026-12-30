@@ -1,3 +1,4 @@
+/* eslint-disable */ // Written by tools/pages.mjs from content/app/collect.js: change it there.
 // "Collect birthdays" (/collect, decision D21 step 2). Two sides, nothing stored anywhere:
 //  - asking: I type my name and get a link (lahgog.app/collect#from=<name>) to send to friends or a group;
 //  - answering: a friend opens it, types their name and date, and WhatsApp opens with a message back to me that holds
@@ -46,7 +47,7 @@
   if (from) {
     // ---- answering ----
     $('answer').hidden = false;
-    $('headline').textContent = from + ' רוצה לזכור את יום ההולדת שלך 🎂';
+    $('headline').textContent = from + ' רוצה לזכור את יום ההולדת שלך';
     $('lead').textContent = 'ממלאים שם ותאריך, ונפתח וואטסאפ עם הודעה מוכנה אל ' + from + '. משם זה נכנס ללחגוג בלחיצה.';
     document.title = from + ' רוצה לזכור את יום ההולדת שלך | לחגוג';
     $('answerForm').addEventListener('submit', function (e) {

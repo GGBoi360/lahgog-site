@@ -1,5 +1,8 @@
 # lahgog.app (the website)
 
+**Since 2026-12-30 this folder is built from `../site-src/` (see its README): edit there, not here.** The notes below on what each
+page does still hold; `landing.*`, `style.css`, `chrome.css`, `shots/` and `tools/chrome.mjs` are gone with the old design.
+
 The site went live on 2026-10-13. Until the listing is public the landing page says "בקרוב ב-Google Play" (owner, 2026-10-14); the
 Play button points at the real listing (`com.lahgog.app`), live once the app is published. On Android, the invite page
 sends a visitor without the app to Google Play after 1.5 seconds, with the invite in the install referrer

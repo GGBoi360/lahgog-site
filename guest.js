@@ -1,3 +1,4 @@
+/* eslint-disable */ // Written by tools/pages.mjs from content/app/guest.js: change it there.
 // Guest pages (no account): /p/?t=<token> answers a plan's invitation (R105), /g/?t=<token> a chat event's (R51).
 // The server functions are public by design (plan_guest_view / plan_guest_rsvp, guest_event / guest_rsvp) and return
 // only what a guest may see. The key that lets a guest change their answer stays in this browser (localStorage).
@@ -79,7 +80,7 @@
         $('gTitle').textContent = ev.title || '';
         var when = [dateLabel(ev.startsOn, ev.spanDays), timeLabel(ev.startTime, ev.endTime, ev.spanDays)].filter(Boolean).join(', ');
         $('gWhen').textContent = when || 'התאריך עוד לא נקבע';
-        if (ev.place) { $('gPlace').textContent = '📍 ' + ev.place; $('gPlace').hidden = false; }
+        if (ev.place) { $('gPlace').textContent = ev.place; $('gPlace').hidden = false; }
         var hosts = kind === 'p' ? joinNames(ev.hosts) : ev.host;
         if (hosts) { $('gHosts').textContent = (kind === 'p' ? 'מארגנים: ' : 'מזמין/ה: ') + hosts; $('gHosts').hidden = false; }
         if (ev.notes) { $('gNotes').textContent = ev.notes; $('gNotes').hidden = false; }

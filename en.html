@@ -1,25 +1,24 @@
-<!doctype html>
-<html lang="en" dir="ltr">
+<!DOCTYPE html>
+<!-- Built by site-src/tools/live.mjs. Do not edit here. -->
+<html lang="en" dir="ltr" data-store="soon">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Lahgog: all your birthdays and events, with AI that helps you plan</title>
-    <meta name="description" content="Planning a party, a birthday or a family dinner? Tell the AI what you want and get a plan: dates, to-dos, guests, budget and vendors. And Lahgog remembers every birthday too. Free download for Android." />
-    <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#24152F" />
+    <title>Lahgog: birthdays and events, from the reminder to the party</title>
+    <meta name="description" content="Lahgog remembers the birthdays for you, by the regular or the Hebrew date, finds when all your friends are free, and plans every event with you: to-dos, times, a budget and one-link invitations. Free download for Android." />
     <link rel="canonical" href="https://lahgog.app/en" />
     <link rel="alternate" hreflang="he" href="https://lahgog.app/" />
     <link rel="alternate" hreflang="en" href="https://lahgog.app/en" />
     <link rel="alternate" hreflang="x-default" href="https://lahgog.app/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Lahgog" />
-    <meta property="og:title" content="Lahgog: from the idea to the party, in one conversation" />
-    <meta property="og:description" content="Event plans with AI, tools for organizers, chats with who's coming and who brings what, and reminders for every birthday." />
+    <meta property="og:title" content="Lahgog: from the reminder to the party" />
+    <meta property="og:description" content="Remembers the birthdays, finds when everyone is free, and plans every event with you." />
     <meta property="og:url" content="https://lahgog.app/en" />
     <meta property="og:image" content="https://lahgog.app/og-en.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Lahgog: from the idea to the party, in one conversation" />
+    <meta property="og:image:alt" content="Lahgog: from the reminder to the party" />
     <meta property="og:locale" content="en_US" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -28,9 +27,6 @@
     <link rel="icon" href="/icon-192.png" sizes="192x192" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <link rel="preload" href="/fonts/rubik-800.woff" as="font" type="font/woff" crossorigin />
-    <link rel="stylesheet" href="/landing.css" />
-    <link rel="stylesheet" href="/chrome.css" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -44,304 +40,231 @@
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "ILS" }
       }
     </script>
+    <meta name="theme-color" content="#FFF7F2" />
+    <link rel="preload" href="/fonts/fredoka-600.woff" as="font" type="font/woff" crossorigin />
+    <link rel="stylesheet" href="/page.css" />
+    <script src="/look.js"></script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
 
-    <div class="stage">
-      <!-- chrome:bar -->
-      <header class="sitebar">
-        <a class="sb-mark" href="/en"><img src="/icon.svg" alt="" width="40" height="40" />Lahgog</a>
-        <nav class="sb-links" aria-label="Navigation"><a href="/hebrew-birthday">Hebrew birthday calculator</a><a href="/collect">Collect birthdays</a><a class="sb-biz" href="https://lahgog.com">For business</a></nav>
-        <details class="sb-menu"><summary aria-label="Menu">☰</summary><nav class="sb-links" aria-label="Navigation"><a href="/hebrew-birthday">Hebrew birthday calculator</a><a href="/collect">Collect birthdays</a><a class="sb-biz" href="https://lahgog.com">For business</a></nav></details>
-        <a class="sb-lang" href="/" lang="he" hreflang="he">עברית</a>
-        </header>
-      <!-- /chrome:bar -->
-      <section class="wrap hero" id="main">
-        <div>
-          <h1>All your birthdays and events, in one place.</h1>
-          <p class="lead">Lahgog remembers everyone who matters to you, plans any event with you using AI, and brings everyone together to celebrate.</p>
-          <div class="soon" role="status"><strong>Coming soon to Google Play</strong><span>Free download, for Android</span></div>
-        </div>
-        <div class="stack" aria-label="What's in Lahgog">
-          <figure class="shot"><img src="/shots/01-home-en.webp" alt="Lahgog's home screen: today's birthday at the top, and the next events below with their Hebrew dates" width="600" height="1147" fetchpriority="high" /></figure>
-          <div class="snap s-remember"><b>🎂 Dana's birthday</b><span>In 3 days, on Friday</span></div>
-          <div class="snap s-plan"><b>✨ Noa's 6th birthday</b><span>6 of 9 to-dos done</span><i class="prog"><i></i></i></div>
-          <div class="snap s-together"><b>Friends' night</b><span>9 coming, 2 haven't answered</span></div>
-        </div>
-      </section>
-    </div>
+    <header class="bar">
+      <div class="mbar" aria-hidden="true"></div>
+      <div class="wrap">
+        <a class="mark" href="/"><img src="/icon.svg" alt="" width="36" height="36" />Lahgog</a>
+        <nav class="wide" aria-label="Navigation">
+          <a href="/hebrew-birthday">Hebrew birthday calculator</a>
+          <a href="/collect">Collect birthdays</a>
+          <a href="https://lahgog.com/">For business</a>
+        </nav>
+        <a class="fetch" href="https://play.google.com/store/apps/details?id=com.lahgog.app">Download</a>
+        <a class="lang" href="/" lang="he" hreflang="he">עברית</a>
+        <details class="menu">
+          <summary aria-label="Menu"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 7H20M4 12H20M4 17H20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" /></svg></summary>
+          <nav aria-label="Menu">
+            <a href="/hebrew-birthday">Hebrew birthday calculator</a>
+            <a href="/collect">Collect birthdays</a>
+            <a href="https://lahgog.com/">For business</a>
+          </nav>
+        </details>
+      </div>
+      <div class="drip" aria-hidden="true"></div>
+      <div class="head" aria-hidden="true"></div>
+    </header>
 
-    <main>
-      <section class="band remember" aria-labelledby="remember-title">
-        <div class="wrap remember-grid">
-          <div>
-            <h2 id="remember-title">It remembers for you.</h2>
-            <ul class="points">
-              <li><strong>Reminders on time</strong><span>The day before and on the day, or whenever you choose, even without internet.</span></li>
-              <li><strong>By the Hebrew date too</strong><span>Adar I and Adar II included, and births after sunset.</span></li>
-              <li><strong>A home-screen widget</strong><span>Who's next, without opening the app.</span></li>
-            </ul>
-            <div class="notif"><img src="/icon.svg" alt="" width="34" height="34" /><div><b>🎂 Dana's 22nd birthday</b><span>Tomorrow</span></div></div>
-            <div class="notif"><img src="/icon.svg" alt="" width="34" height="34" /><div><b>🥂 10 years together: Dana and Daniel</b><span>Today 🎉</span></div></div>
-          </div>
-          <div class="cal" aria-label="Today on the calendar">
-            <div class="cal-posts" aria-hidden="true"><i></i><i></i></div>
-            <div class="cal-page">
-              <div class="cal-head" id="calWeekday">Today</div>
-              <div class="cal-day" id="calDay"></div>
-              <div class="cal-month" id="calMonth"></div>
-              <div class="cal-hebrew" id="calHebrew"></div>
+    <main id="main">
+      <section class="part g0 hero">
+        <div class="bits" aria-hidden="true"></div>
+        <div class="wrap row">
+          <div class="words">
+            <h1>From the reminder to the party.</h1>
+            <p>Lahgog remembers the birthdays for you, helps you set a time with friends, and plans every event with you.</p>
+            <p class="soon"><strong>Coming soon to Google Play</strong><span>Free download, for Android</span></p>
+            <div class="store">
+              <a class="get" href="https://play.google.com/store/apps/details?id=com.lahgog.app"><span class="puck"></span><span><b>Get it on Google Play</b>Free, for Android</span></a>
+              <p class="qr"><img src="/qr.svg" alt="QR code for the app’s page on Google Play" width="176" height="176" /><span>Or scan it<br />with your phone</span></p>
             </div>
-            <img class="cal-flame" src="/flame.svg" alt="" width="76" height="94" />
+          </div>
+          <div class="show stage" data-knot>
+            <button type="button" class="candle" id="candle" aria-label="Blow out the candle"></button>
+            <div class="phone" role="img" aria-label="The app’s events screen: Dana’s 30th birthday in 3 days, a friends’ night, and Dad’s 60th birthday">
+              <div class="screen">
+                <div class="ptop"><div class="mbar"></div><b>Events</b><span class="pedge"></span><span class="head"></span></div>
+                <div class="pcard">
+                  <span class="pmark"></span>
+                  <small>Next up</small>
+                  <b>Dana turns 30</b>
+                  <span class="pdays"><strong>3</strong> days</span>
+                  <span class="pbase"></span>
+                </div>
+                <div class="pweek" id="pweek"></div>
+                <div class="prow"><i data-sign="party"></i><span><b>Friends’ night</b>9 coming</span></div>
+                <div class="prow"><i data-sign="cake"></i><span><b>Dad turns 60</b>In 12 days</span></div>
+                <div class="prow"><i data-sign="rings"></i><span><b>Yael and Noam</b>10 years together</span></div>
+                <div class="ptabs"><b>Events</b><span>Chats</span><span>Settings</span></div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      <section class="band organize" aria-labelledby="organize-title">
+      <!-- Being reminded. -->
+      <section class="part g2 flip">
+        <div class="wrap row">
+          <div class="words">
+            <h2>No more “oh no, was that yesterday?”</h2>
+            <p>A reminder when it suits you, by the regular or the Hebrew date. It works offline, and without an account.</p>
+            <fieldset class="picks" id="when">
+              <legend>When to remind you?</legend>
+              <label><input type="radio" name="when" value="7" /><span>A week before</span></label>
+              <label><input type="radio" name="when" value="1" checked /><span>A day before</span></label>
+              <label><input type="radio" name="when" value="0" /><span>On the day</span></label>
+            </fieldset>
+          </div>
+          <div class="show remind" data-knot>
+            <div class="push" data-perch aria-live="polite">
+              <img src="/icon.svg" alt="" width="44" height="44" />
+              <p><b><span id="noteTitle">Dana’s birthday is tomorrow</span> <i id="noteSign" data-sign="cake"></i></b><span id="noteText">Turning 30. Got a gift yet?</span></p>
+            </div>
+            <div class="widget">
+              <div>
+                <h3>Who’s next?</h3>
+                <ul id="next"></ul>
+                <p>The widget answers from your home screen.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Friends. -->
+      <section class="part g1">
+        <div class="wrap row">
+          <div class="words">
+            <h2>When is everyone free? Finally, an answer.</h2>
+            <p>Open a chat with your friends, everyone marks when they can, and you see at once what works. That’s also where you settle who’s coming and who brings what.</p>
+            <p class="aside">Planning a surprise? Lahgog warns you before you add the person it’s for by mistake <i data-sign="hush"></i></p>
+          </div>
+          <div class="show chat" data-knot>
+            <p class="say them" data-perch><b>Daniel</b>So when are we finally meeting?</p>
+            <div class="grid mat">
+              <p id="gridHint">Mark when you’re free</p>
+              <div id="cells"></div>
+              <p class="best" id="best" role="status"></p>
+            </div>
+            <div class="mine">
+              <button type="button" class="say me" id="cake"><span id="cakeText">I’ll bring the cake</span> <i data-sign="slice"></i></button>
+              <p class="reacts" id="reacts" role="status"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Planning. -->
+      <section class="part g4 flip">
+        <div class="wrap row">
+          <div class="words">
+            <h2>Got an idea? Here’s the party.</h2>
+            <p>Say what you’d like in one sentence, and the AI comes back with to-dos, times and a budget. You decide what stays.</p>
+            <fieldset class="picks tall" id="ideas">
+              <legend>Try one:</legend>
+              <label><input type="radio" name="idea" value="0" checked /><span>Noa’s 6th birthday, at home, 12 kids</span></label>
+              <label><input type="radio" name="idea" value="1" /><span>A rooftop night with 10 friends</span></label>
+              <label><input type="radio" name="idea" value="2" /><span>A surprise party for Daniel’s 30th</span></label>
+            </fieldset>
+            <p class="aside">Not into AI? Turn it off in the settings and plan it yourself <i data-sign="spark"></i></p>
+          </div>
+          <div class="show plan" data-knot>
+            <div class="list mat" data-perch aria-live="polite">
+              <h3 id="planName"></h3>
+              <ul id="tasks"></ul>
+              <p><span>Budget</span><b id="budget"></b></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Inviting. -->
+      <section class="part g3">
+        <div class="wrap row">
+          <div class="words">
+            <h2>One link, and everyone’s in.</h2>
+            <p>Guests answer in their browser, with no app to download and no sign-up. You see who’s coming and who hasn’t answered yet.</p>
+          </div>
+          <div class="show invite" data-knot>
+            <div class="ticket mat" data-perch>
+              <div class="tmain">
+                <h3>Rooftop night with friends</h3>
+                <p id="tdate"></p>
+                <div class="rsvp" role="group" aria-label="Coming?">
+                  <button type="button" data-go="1" aria-pressed="false">I’m in</button>
+                  <button type="button" data-go="0" aria-pressed="false">Not this time</button>
+                </div>
+              </div>
+              <div class="tstub" role="status"><strong id="count">9</strong><span>coming</span></div>
+            </div>
+            <ul class="faces" id="faces"><li><span>D</span></li><li><span>N</span></li><li><span>Y</span></li><li><span>M</span></li><li><span>I</span></li></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- The small things, and the plain answers. -->
+      <section class="part g2 more">
         <div class="wrap">
-          <h2 id="organize-title">It plans with you.</h2>
-          <div class="planner">
+          <h2>And the little things that make the day.</h2>
+          <p class="try">Press them.</p>
+          <ul class="things">
+            <li><button type="button" class="sign" data-sign="greeting" aria-label="Show a sample greeting"></button><p><b>A ready greeting</b><span role="status">Short, warm or funny. Pick one and send it.</span></p></li>
+            <li><button type="button" class="sign" data-sign="gift" aria-label="Show a gift idea"></button><p><b>Gift ideas</b><span role="status">Based on what you wrote about them.</span></p></li>
+            <li><button type="button" class="sign" data-sign="scan" aria-label="Scan a sample invitation"></button><p><b>From photo to event</b><span role="status">Snap an invitation, and the date is on your list.</span></p></li>
+            <li><button type="button" class="sign" data-sign="hourglass" aria-label="Show a countdown"></button><p><b>A countdown</b><span role="status">Send it to everyone and look forward together.</span></p></li>
+            <li><button type="button" class="sign" data-sign="receipt" aria-label="Show a sample bill"></button><p><b>Who paid for what</b><span role="status">And how to settle up, without a calculator.</span></p></li>
+            <li><button type="button" class="sign" data-sign="cupcake" aria-label="Change the page’s look"></button><p><b>A look for your mood</b><span role="status">Or pick a flavor at the bottom of the screen.</span></p></li>
+          </ul>
+
+          <div class="answers">
+            <h2>Before you start</h2>
             <div>
-              <ol class="how">
-                <li><strong>Say what you want</strong><span>In your own words: what, for whom, and roughly when.</span></li>
-                <li><strong>Answer a question or two</strong><span>How many guests, where, what budget.</span></li>
-                <li><strong>Get a plan</strong><span>Date options, to-dos and a budget. Nothing is saved until you approve it.</span></li>
-              </ol>
-              <p class="intro">Then every organizer tool in one place. Only the organizers see the plan, and you can add up to 9 friends or start from a template for the kind of event.</p>
-            </div>
-            <div class="chat" aria-label="An example planning conversation with the AI">
-              <div class="chat-head"><i aria-hidden="true">✨</i>Plan something</div>
-              <div class="bubble me step s1">Noa's 6th birthday, end of November, in the park</div>
-              <div class="bubble ai step s2">Fun! About how many kids?</div>
-              <div class="chips step s3"><span class="chip on">10–15</span><span class="chip">15–25</span><span class="chip">Not sure yet</span></div>
-              <div class="bubble ai step s4">Here's a plan:</div>
-              <div class="plan step s5">
-                <b>Noa's 6th birthday</b>
-                <ul>
-                  <li>3 date options at the end of November</li>
-                  <li>9 to-dos, from 3 weeks before</li>
-                  <li>A budget in 5 lines</li>
-                </ul>
-                <span class="go">Create the plan</span>
-              </div>
+              <details><summary>What does it cost?</summary><p>The download is free. Some looks and extras cost money, as shown in the app before every purchase.</p></details>
+              <details><summary>Do I need an account?</summary><p>Your list and reminders work without one, and are kept only on your phone. Plans, AI, friends, chats and cloud backup need an account.</p></details>
+              <details><summary>What does the AI see?</summary><p>Only what a request needs, and only when you ask. Nothing is saved without your approval, and you can turn it off. Details in the <a href="/privacy#en">privacy policy</a>.</p></details>
+              <details><summary>Is there an iPhone app?</summary><p>Lahgog is currently for Android.</p></details>
+              <details><summary>Can I rely on the Hebrew dates?</summary><p>They follow the standard Hebrew calendar. For dates with religious meaning, like a yahrzeit or a bar mitzvah, check with a qualified source. Try the <a href="/hebrew-birthday">Hebrew birthday calculator</a> (in Hebrew).</p></details>
             </div>
           </div>
-          <div class="bento">
-            <article class="tile t-guests">
-              <h3>A guest list that works</h3>
-              <div class="counts">
-                <span><b>23</b>coming</span>
-                <span><b>4</b>maybe</span>
-                <span><b>6</b>no answer yet</span>
-              </div>
-              <ul class="guest-list">
-                <li>The Cohens<em>4 adults and 2 kids, no peanuts</em></li>
-                <li>Class 1B<em>12 kids</em></li>
-                <li>Dana<em>maybe</em></li>
-              </ul>
-              <p>Plus-ones, kids, food needs, and groups like a class or a family. Paste a ready list, and split the phone round between the organizers.</p>
-            </article>
-            <article class="tile t-timeline">
-              <h3>To-dos on a timeline</h3>
-              <ol class="steps">
-                <li><small>3 weeks before</small>Book the place</li>
-                <li><small>2 weeks before</small>Send invitations</li>
-                <li><small>3 days before</small>Confirm who's coming</li>
-                <li><small>The day before</small>Balloons and cake</li>
-              </ol>
-              <p>To-dos move with the date, and each one can be assigned to another organizer.</p>
-            </article>
-            <article class="tile t-budget">
-              <h3>Budget: planned vs actual</h3>
-              <div class="money">
-                <span class="h"></span><span class="h">Planned</span><span class="h">Actual</span>
-                <span>Venue</span><span>₪1,200</span><span class="paid">₪1,100</span>
-                <span>Entertainer</span><span>₪900</span><span class="paid">₪900</span>
-                <span>Cake</span><span>₪250</span><span class="paid">₪280</span>
-              </div>
-              <div class="bar" aria-hidden="true"><i></i></div>
-              <p>Who paid for what, and how to settle up at the end.</p>
-            </article>
-            <article class="tile t-vendors">
-              <h3>Vendors and payments</h3>
-              <div class="due">Entertainer deposit: <b>by Thursday</b></div>
-              <p>Quotes, deposits, balances and arrival times, with a reminder before each payment.</p>
-            </article>
-            <article class="tile t-day">
-              <h3>The day's schedule</h3>
-              <ul class="sched">
-                <li><b>16:00</b>Welcome</li>
-                <li><b>16:30</b>Entertainment</li>
-                <li><b>17:30</b>Cake and candles</li>
-              </ul>
-              <p>What happens when, and who's on it.</p>
-            </article>
-            <article class="tile t-team">
-              <h3>Organize together</h3>
-              <div class="faces" aria-hidden="true"><span style="background:#e84a2f">D</span><span style="background:#7b4fd6">Y</span><span style="background:#0f9f8f">M</span></div>
-              <p>One reminder a day per plan: what's still open, who hasn't answered, and what needs paying.</p>
-            </article>
-          </div>
         </div>
-      </section>
-
-      <section class="band ai" aria-labelledby="ai-title">
-        <div class="wrap">
-          <h2 id="ai-title">It helps you get ready.</h2>
-          <p class="intro">Ask, and it does. Nothing is saved until you approve it, and you can turn it off in Settings.</p>
-          <div class="ai-grid">
-            <article class="ai-card">
-              <h3>A sentence or a screenshot, and the event is ready</h3>
-              <div class="typed">Dad's birthday on 10.4</div>
-              <dl class="filled">
-                <dt>Type</dt><dd>Birthday 🎂</dd>
-                <dt>Who</dt><dd>Dad</dd>
-                <dt>When</dt><dd>10 April</dd>
-              </dl>
-              <p>A simple sentence works even without an account. With one, the AI also reads a screenshot of an invitation or a chat.</p>
-            </article>
-            <article class="ai-card">
-              <h3>A wish in a moment</h3>
-              <div class="wish">Happy birthday Dana! Here's to a year full of laughter, adventures and people who love you 💛</div>
-              <p>Three wishes to choose from, short, warm or funny, ready for WhatsApp.</p>
-            </article>
-            <article class="ai-card">
-              <h3>Gift ideas</h3>
-              <div class="gifts"><span>Pottery workshop</span><span>Cookbook</span><span>Escape room night</span><span>Photo album</span></div>
-              <p>Five ideas from your notes and tags, each saved with a tap.</p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="band together" aria-labelledby="together-title">
-        <div class="wrap">
-          <h2 id="together-title">And you celebrate together.</h2>
-          <p class="intro">Chats with friends and family, with everything you need to settle it: a vote on the date, who's coming and who brings what.</p>
-          <ul class="chat-points">
-            <li><b>@AI in the chat:</b> write @AI in a message, and it suggests a date, a place and a ready event for the whole group.</li>
-            <li><b>One invite link:</b> people join with a tap, and an admin can approve each join.</li>
-            <li><b>The next event pinned on top:</b> who's coming, what's missing and until when.</li>
-            <li><b>Even without the app:</b> guests answer from a link whether they're coming.</li>
-            <li><b>Every chat its own look:</b> a skin, a photo and pinned messages.</li>
-          </ul>
-          <div class="together-grid">
-            <article class="event" aria-label="An example of an event in a chat">
-              <div class="event-head"><b>Friends' night</b><span>Vote on a date</span></div>
-              <div class="votes">
-                <div><span>Thu evening</span><i style="width:85%"></i><span>7</span></div>
-                <div><span>Fri noon</span><i style="width:40%"></i><span>3</span></div>
-              </div>
-              <div class="items"><span class="mine">Cake: Dana</span><span>Drinks: Daniel</span><span>Balloons</span><span>Plates</span></div>
-              <p>9 coming. Anyone who hasn't answered can get a reminder with one tap.</p>
-            </article>
-            <article class="counter" id="hanukkah">
-              <h3>Until Hanukkah</h3>
-              <p id="hanukkahDate"></p>
-              <div class="clock" id="hanukkahClock" aria-live="off">
-                <div><b id="hDays">0</b><small>days</small></div>
-                <div><b id="hHours">00</b><small>hours</small></div>
-                <div><b id="hMinutes">00</b><small>minutes</small></div>
-                <div id="hSecondsBox"><b id="hSeconds">00</b><small>seconds</small></div>
-              </div>
-              <p class="today" id="hanukkahToday" hidden>Happy Hanukkah! 🕎</p>
-              <p class="note">Any event can be shared as a live countdown like this one, still ticking for whoever gets it.</p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="band" aria-labelledby="skins-title">
-        <div class="wrap">
-          <h2 id="skins-title">A look that suits you.</h2>
-          <p class="intro">A skin colors the whole app, widget included. Some skins are paid, and that's shown before any purchase.</p>
-          <div class="pair">
-            <figure class="shot"><img src="/shots/06-skin-en.webp" alt="The app in the Cream Cake skin: a cake and sprinkles behind the list of events" width="600" height="1147" loading="lazy" /></figure>
-            <figure class="shot"><img src="/shots/04-skins-en.webp" alt="Choosing a skin: a list of skins in groups" width="600" height="1147" loading="lazy" /></figure>
-          </div>
-          <ul class="skins">
-            <li><i style="--sbg:#FCFAF7;--sac:#E84A2F"></i>Classic</li>
-            <li><i style="--sbg:#FBF6F9;--sac:#7A2E5C"></i>Queen</li>
-            <li><i style="--sbg:#F3F6FF;--sac:#0E7490"></i>Cosmos</li>
-            <li><i style="--sbg:#F7F5FF;--sac:#0F766E"></i>Enchanted</li>
-            <li><i style="--sbg:#F4F7F0;--sac:#3F6212"></i>Dinosaurs</li>
-            <li><i style="--sbg:#F4F6FA;--sac:#1E3A8A"></i>Hero City</li>
-            <li><i style="--sbg:#F0F9FA;--sac:#0F766E"></i>Deep sea</li>
-            <li><i style="--sbg:#FFF0F7;--sac:#BE185D"></i>Pink party</li>
-            <li><i style="--sbg:#FFFBEB;--sac:#B45309"></i>Cream cake</li>
-            <li><i style="--sbg:#FFF7ED;--sac:#B91C1C"></i>Balloons</li>
-            <li><i style="--sbg:#FAFAF9;--sac:#7C3AED"></i>Confetti</li>
-            <li><i style="--sbg:#F0F4FF;--sac:#1E3A8A"></i>Midnight</li>
-            <li><i style="--sbg:#FBF5EE;--sac:#8A4F00"></i>Eclipse</li>
-            <li><i style="--sbg:#F0FDFF;--sac:#0E7490"></i>Ocean</li>
-            <li><i style="--sbg:#F0FDF9;--sac:#047857"></i>Forest</li>
-            <li><i style="--sbg:#FFFFFF;--sac:#000000"></i>High contrast</li>
-          </ul>
-        </div>
-      </section>
-
-      <section class="band" aria-labelledby="privacy-title">
-        <div class="wrap">
-          <h2 id="privacy-title">Your list stays yours.</h2>
-          <ul class="facts">
-            <li>Without an account, your list and reminders stay on your phone.</li>
-            <li>No tracking tools, and no selling of data.</li>
-            <li>The AI runs only when you ask, and you can turn it off.</li>
-          </ul>
-          <a class="more" href="/privacy#en">Privacy policy</a>
-        </div>
-      </section>
-
-      <section class="band" aria-labelledby="faq-title">
-        <div class="wrap faq">
-          <h2 id="faq-title">Questions</h2>
-          <details>
-            <summary>How much does it cost?</summary>
-            <p>The download is free. Some skins and extras are paid, as shown in the app before any purchase.</p>
-          </details>
-          <details>
-            <summary>Do I need an account?</summary>
-            <p>Your list and reminders work without one, on your phone only. Plans, AI, friends, chats and the cloud copy need an account.</p>
-          </details>
-          <details>
-            <summary>Do guests need the app?</summary>
-            <p>No. The organizers send guests a link, and guests answer there whether they're coming, with no app and no sign-up. The organizers manage the guest list.</p>
-          </details>
-          <details>
-            <summary>Is there an iPhone version?</summary>
-            <p>Lahgog is available for Android for now.</p>
-          </details>
-          <details>
-            <summary>What does the AI see?</summary>
-            <p>Only what the request needs, and only when you ask. The app explains what is sent before the first use. Details are in the <a href="/privacy#en">privacy policy</a>.</p>
-          </details>
-          <details>
-            <summary>Is the app in English?</summary>
-            <p>Yes. The app is Hebrew first, and you can switch it to English in Settings.</p>
-          </details>
-        </div>
+        <div class="treat" id="treat" data-end aria-hidden="true"></div>
+        <div class="ground" aria-hidden="true"></div>
       </section>
     </main>
 
-    <section class="closing" aria-labelledby="closing-title">
+    <footer class="foot">
       <div class="wrap">
-        <h2 id="closing-title">Your next event can start right now.</h2>
-        <div class="soon" role="status"><strong>Coming soon to Google Play</strong><span>Free download, for Android</span></div>
+        <p class="last">So, what are we celebrating first?</p>
+        <p class="soon"><strong>Coming soon to Google Play</strong><span>Free download, for Android</span></p>
+            <a class="get" href="https://play.google.com/store/apps/details?id=com.lahgog.app"><span class="puck"></span><span><b>Get it on Google Play</b>Free, for Android</span></a>
+        <nav aria-label="Links">
+          <a href="/hebrew-birthday">Hebrew birthday calculator</a>
+          <a href="/collect">Collect birthdays</a>
+          <a href="https://lahgog.com/">Lahgog for business</a>
+          <a href="/privacy#en">Privacy</a>
+          <a href="/terms#en">Terms</a>
+          <a href="/community#en">Community guidelines</a>
+          <a href="/accessibility#en">Accessibility</a>
+          <a href="/delete-account#en">Delete account</a>
+          <a href="mailto:support@lahgog.app"><bdi>support@lahgog.app</bdi></a>
+        </nav>
+        <p class="legal">Google Play is a trademark of Google LLC.</p>
       </div>
-    </section>
+    </footer>
 
-    <!-- chrome:foot -->
-      <footer class="sitefoot" aria-label="Links">
-      <div class="sf-cols">
-      <div><h2>Lahgog</h2><ul><li><a href="/en" aria-current="page">Home</a></li><li><a href="/" lang="he" hreflang="he">עברית</a></li><li><a href="mailto:support@lahgog.app">support@lahgog.app</a></li></ul></div>
-      <div><h2>Tools (Hebrew)</h2><ul><li><a href="/hebrew-birthday">Hebrew birthday calculator</a></li><li><a href="/collect">Collect birthdays</a></li></ul></div>
-      <div><h2>Information</h2><ul><li><a href="/privacy#en">Privacy</a></li><li><a href="/terms#en">Terms</a></li><li><a href="/community#en">Community guidelines</a></li><li><a href="/accessibility#en">Accessibility</a></li><li><a href="/delete-account#en">Delete account</a></li></ul></div>
-      <div><h2>For business</h2><ul><li><a href="https://lahgog.com">Lahgog for business</a></li><li><span>Event vendors and organizers</span></li></ul></div>
-      </div>
-      <p class="sf-base">Lahgog</p>
-      </footer>
-      <!-- /chrome:foot -->
-    <script src="/landing.js" defer></script>
+    <aside class="dock" id="dock" aria-label="The page’s look">
+      <button type="button" id="dockButton" aria-expanded="false" aria-controls="cups" aria-label="Change the look"></button>
+      <fieldset class="cups" id="cups"><legend class="sr">The page’s look</legend></fieldset>
+    </aside>
+
+    <script src="/signs.js"></script>
+    <script src="/themes.js"></script>
+    <script src="/page.en.js"></script>
   </body>
 </html>

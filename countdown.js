@@ -1,3 +1,4 @@
+/* eslint-disable */ // Written by tools/pages.mjs from content/app/countdown.js: change it there.
 // The live countdown page (/c?d=…, R84) for someone without the app. A port of the app's rules, kept in step with:
 // src/features/sharing/sharePayload.ts (decode + validate), src/domain/birthdays.ts (yearly dates, Feb 29, Hebrew
 // via hebcal), src/domain/eventDates.ts + repeats.ts (one-time and repeating events). Times are the visitor's local
