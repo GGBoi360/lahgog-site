@@ -90,6 +90,8 @@
           <form id="askForm" novalidate>
             <label for="askName">השם שלכם, כדי שידעו מי שואל</label>
             <input class="text-in" id="askName" type="text" maxlength="40" autocomplete="given-name" placeholder="למשל: דנה" />
+            <label for="askList">שם לרשימה <small>(לא חובה)</small></label>
+            <input class="text-in" id="askList" type="text" maxlength="30" autocomplete="off" />
             <button class="go-btn" type="submit">ליצור קישור ולשלוח בוואטסאפ</button>
             <p class="calc-error" id="askError" role="alert" hidden>כתבו את השם שלכם, כדי שידעו למי הם שולחים.</p>
           </form>
@@ -105,7 +107,8 @@
     <path class="shut" d="M-8-12.300Q-5.300-16.300-2.600-12.300M2.600-12.300Q5.300-16.300 8-12.300" fill="none" stroke="#43102A" stroke-width="1.700" stroke-linecap="round"/></g>
     <g class="smile"><path d="M-3-9.300Q0-8.300 3-9.300 2.700-4.900 0-4.900-2.700-4.900-3-9.300Z" fill="#43102A"/><path d="M-1.700-6Q0-7.400 1.700-6 1-5.100 0-5.100-1-5.100-1.700-6Z" fill="#FF7A6B"/></g><ellipse class="oh" cx="0" cy="-7.300" rx="1.600" ry="2" fill="#43102A"/><g class="stain"><g filter="url(#puffThin)"><path d="M4-7.600C6.200-9.200 9.600-8.600 9.400-6.200 9.300-4.300 7.400-4.700 6.600-3.600 5.500-2.200 3.200-3.200 3.600-5.200Z" fill="var(--s1)"/><circle cx="-5.400" cy="-5.400" r="1.500" fill="var(--s1)"/></g><path d="M5.800-7.300Q7.300-7.900 8.300-7" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width=".7" stroke-linecap="round"/></g><g class="hat" transform="translate(1 -33) rotate(9)"><g filter="url(#puffThin)"><path d="M-10.500 1 -1-23Q0-25 1-23L10.500 1Q0 5-10.500 1Z" fill="url(#stripes)"/></g><g filter="url(#puffThin)"><circle cx="0" cy="-24" r="4" fill="var(--s2)"/></g></g><g class="zzz" fill="#FFFFFF" stroke="#43102A" stroke-width="1.600" stroke-linejoin="round" paint-order="stroke"><path d="M16-31H23V-29L19.500-25H23V-23H16V-25L19.500-29H16Z"/><path d="M24-44H33V-41.500L28.500-36.500H33V-34H24V-36.500L28.500-41.500H24Z"/></g></svg></div>
           <form id="answerForm" novalidate>
-            <label for="myName">השם שלך</label>
+            <ul class="added" id="added" aria-label="מי כבר בהודעה" hidden></ul>
+            <label for="myName" id="myNameLabel">השם שלך</label>
             <input class="text-in" id="myName" type="text" maxlength="40" autocomplete="name" />
             <span class="field-label">תאריך הלידה</span>
             <div class="date-row">
@@ -113,7 +116,8 @@
               <select class="text-in" id="month" aria-label="חודש"><option value="">חודש</option></select>
               <input class="text-in" id="year" type="number" inputmode="numeric" min="1900" placeholder="שנה (לא חובה)" aria-label="שנה, לא חובה" />
             </div>
-            <label class="check"><input id="mySunset" type="checkbox" /> נולדתי אחרי השקיעה</label>
+            <label class="check"><input id="mySunset" type="checkbox" /> <span id="sunsetLabel">נולדתי אחרי השקיעה</span></label>
+            <button class="ghost-btn more-people" id="another" type="button">להוסיף עוד מישהו מהמשפחה</button>
             <button class="go-btn" type="submit">לשלוח בוואטסאפ</button>
             <p class="calc-error" id="answerError" role="alert" hidden></p>
           </form>

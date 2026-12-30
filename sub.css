@@ -137,3 +137,10 @@ main:has(#answer:not([hidden])) .asking { display: none; }
   .date-row :last-child { grid-column: span 2; }
   .reading main { padding-block: calc(var(--edge) + 40px) 70px; }
 }
+/* ---- who is already in the message (/collect) ---- */
+.added { display: grid; gap: 8px; margin: 0 0 18px; padding: 0; list-style: none; }
+.added[hidden] { display: none; }
+.added li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 4px 18px; padding-inline-end: 6px; border-radius: 22px; background: var(--g2); color: var(--i2); }
+.added span { overflow-wrap: anywhere; min-width: 0; }
+.added button { flex: none; min-height: 44px; padding: 0 14px; border: 0; border-radius: 22px; background: none; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
+label small { font-size: inherit; font-weight: 400; }
