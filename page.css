@@ -199,6 +199,9 @@ i[data-sign] { display: inline-block; width: 1.5em; vertical-align: -0.36em; fon
 .melt { position: absolute; left: -2px; top: -3px; width: calc(100% + 4px); overflow: visible; fill: color-mix(in srgb, var(--c1) 90%, #fff); transform-origin: 50% 0; transform: scaleY(calc(0.62 + 0.75 * var(--burn))); filter: drop-shadow(0 1.5px 0 rgb(var(--dark) / 0.2)); }
 .bead { position: absolute; left: 47%; top: 14px; width: 8px; height: 13px; border-radius: 5px 5px 6px 6px; background: color-mix(in srgb, var(--c1) 90%, #fff); box-shadow: 0 1.5px 0 rgb(var(--dark) / 0.2); opacity: 0; animation: bead 2.3s 0.7s 2 cubic-bezier(0.5, 0, 0.7, 1); }
 @keyframes bead { 0% { opacity: 1; transform: translateY(0) scaleY(0.7); } 30% { transform: translateY(8px) scaleY(1.25); } 85% { opacity: 1; transform: translateY(calc(var(--tall) * (1 - 0.6 * var(--burn)) - 34px)); } 100% { opacity: 0; transform: translateY(calc(var(--tall) * (1 - 0.6 * var(--burn)) - 26px)) scale(1.5, 0.4); } }
+/* The flame as the page arrives, until page.js has its own there. */
+.first { position: absolute; left: 50%; bottom: calc(100% + 4px); width: 62px; margin-left: -31px; }
+.cups:not(:has(label)) { visibility: hidden; }
 /* Its flame lies outside it, and is pressed with it. */
 .candle::after { content: ''; position: absolute; inset: -84px -16px 0; }
 .candle .smoke { position: absolute; left: 50%; width: 26px; margin-left: -13px; bottom: calc(100% + 10px); opacity: 0; fill: none; stroke: var(--i0); stroke-width: 3; stroke-linecap: round; }
@@ -403,6 +406,7 @@ i[data-sign] { display: inline-block; width: 1.5em; vertical-align: -0.36em; fon
   .drip svg, .ground svg, .pour svg { width: 1400px; }
   .candle { --tall: 150px; left: 4px; bottom: 34px; width: 28px; }
   .spark > svg { width: 44px; left: -22px; }
+  .first { width: 44px; margin-left: -22px; }
   .phone { width: 236px; margin: 0 4px 0 auto; transform: rotate(-3deg); }
   .treat { width: 92px; margin-left: -46px; bottom: 32px; }
   .screen { height: 440px; }

@@ -59,7 +59,13 @@
    * own spot (data-x, data-y: percent), and is left out when there is none.
    */
   const AIR = 12;
+  let asked = 0;
+  /** With the next frame, once, however many times it was asked for: measuring in the middle of drawing is slow. */
   function settle() {
+    if (!asked) asked = requestAnimationFrame(place);
+  }
+  function place() {
+    asked = 0;
     const hero = document.querySelector('.hero');
     const bits = hero && hero.querySelector('.bits');
     if (!bits) return;
@@ -109,7 +115,8 @@
     settle();
     const hero = document.querySelector('.hero');
     if (hero) new ResizeObserver(settle).observe(hero);
-    if (document.fonts) document.fonts.ready.then(settle);
+    // (Not fonts.ready: asking for it makes the browser lay the page out at once.)
+    if (document.fonts) document.fonts.addEventListener('loadingdone', settle);
   }
   window.LAHGOG_LOOK = { kept, keep, load, paint, puck, head, settle, keepSettled };
 

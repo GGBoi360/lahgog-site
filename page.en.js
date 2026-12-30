@@ -22,7 +22,7 @@
   };
 
   // ---- our own symbols ----
-  document.body.insertAdjacentHTML('afterbegin', SIGNS.defs);
+  if (!document.getElementById('puff')) document.body.insertAdjacentHTML('afterbegin', SIGNS.defs);
   const sign = (name) => `<i data-sign="${name}">${SIGNS.draw(name)}</i>`;
   all('[data-sign]').forEach((el) => { el.innerHTML = SIGNS.draw(el.dataset.sign); });
 
@@ -235,6 +235,7 @@
   spark.setAttribute('aria-hidden', 'true');
   spark.innerHTML = SIGNS.spark;
   $('#main').prepend(spark);
+  $('.first').remove();
   const body = spark.firstChild;
   const eyes = spark.querySelector('.eyes');
   /** Happy for a moment: closed eyes and a hop. */
@@ -316,7 +317,6 @@
 
   // ---- the candle: a trick one, it lights itself again ----
   const candle = $('#candle');
-  candle.innerHTML = `<span class="wax"><span class="stripes"></span>${svg('0 0 36 40', '<path d="M0 9Q0 1 9 1H27Q36 1 36 9V15A3.500 3.500 0 0 1 29 15V13A3 3 0 0 0 23 13V27A4 4 0 0 1 15 27V14A2.500 2.500 0 0 0 10 14V19A5 5 0 0 1 0 19Z"/>', 'melt')}<span class="bead"></span>${svg('0 0 26 60', '<path d="M13 58C3 46 23 36 13 24 6 15 17 9 13 2"/>', 'smoke')}</span>`;
   candle.addEventListener('click', () => {
     if (spark.classList.contains('out')) return;
     spark.classList.add('out');
@@ -365,6 +365,35 @@
   let stand = { x: 0, foot: 0, tall: 0 };
   let band = 36;
   let mainTop = 0;
+  // ---- where the ribbon is at any length of it: our own count, since asking the browser takes a millisecond each time ----
+  let px = []; // [x, y, how far along]
+  const spans = [];
+  function point(x, y) {
+    const [lx, ly, far] = px[px.length - 1];
+    px.push([x, y, far + Math.hypot(x - lx, y - ly)]);
+  }
+  const start = (x, y) => { px = [[x, y, 0]]; };
+  function curve(x0, y0, x1, y1, x2, y2, x3, y3) {
+    const n = Math.max(8, Math.min(60, Math.ceil(Math.hypot(x3 - x0, y3 - y0) / 14)));
+    for (let i = 1; i <= n; i++) {
+      const t = i / n;
+      const u = 1 - t;
+      point(u * u * u * x0 + 3 * u * u * t * x1 + 3 * u * t * t * x2 + t * t * t * x3, u * u * u * y0 + 3 * u * u * t * y1 + 3 * u * t * t * y2 + t * t * t * y3);
+    }
+  }
+  const bow = (x0, y0, x1, y1, x2, y2) => curve(x0, y0, x0 + (x1 - x0) * 2 / 3, y0 + (y1 - y0) * 2 / 3, x2 + (x1 - x2) * 2 / 3, y2 + (y1 - y2) * 2 / 3, x2, y2);
+  function at(far) {
+    let low = 1;
+    let high = px.length - 1;
+    while (low < high) {
+      const mid = (low + high) >> 1;
+      if (px[mid][2] < far) low = mid + 1;
+      else high = mid;
+    }
+    const [a, b] = [px[low - 1], px[low]];
+    const t = Math.max(0, Math.min(1, (far - a[2]) / (b[2] - a[2] || 1)));
+    return { x: a[0] + (b[0] - a[0]) * t, y: a[1] + (b[1] - a[1]) * t };
+  }
   function layRibbon() {
     const narrow = window.innerWidth <= 860;
     const top = window.scrollY;
@@ -376,9 +405,11 @@
     let y = foot.bottom + top - 14;
     stand = { x, foot: foot.bottom - main.top, tall: foot.height };
     let d = `M${x} ${y}`;
+    start(x, y);
     const down = (nx, ny, bend = 0.5) => {
       const k = (ny - y) * bend;
       d += `C${x} ${y + k} ${nx} ${ny - k} ${nx} ${ny}`;
+      curve(x, y, x, y + k, nx, ny - k, nx, ny);
       x = nx;
       y = ny;
     };
@@ -396,6 +427,9 @@
       down(inner, lid - 46);
       d += `Q${inner} ${lid} ${inner + way * 46} ${lid}`;
       d += `L${outer - way * 34} ${lid}Q${outer} ${lid} ${outer} ${lid + 34}`;
+      bow(inner, lid - 46, inner, lid, inner + way * 46, lid);
+      point(outer - way * 34, lid);
+      bow(outer - way * 34, lid, outer, lid, outer, lid + 34);
       x = outer;
       y = lid + 34;
       down(x, Math.max(y + 10, show.bottom + top - 20));
@@ -408,16 +442,24 @@
     down(x, $('.answers').getBoundingClientRect().bottom + top + 8);
     down(end.left - main.left + end.width / 2, end.top + top + end.height * 0.24 + band * 0.4, 0.55);
     parts.forEach((el, n) => {
-      const shift = -(el.getBoundingClientRect().top + top);
+      const box = el.getBoundingClientRect();
+      const from = box.top + top;
+      // Which stretch of the ribbon this part shows: the rest of the time it has nothing to redraw.
+      const near = px.reduce((all, [, at, far]) => (at > from - 80 && at < from + box.height + 80 ? [Math.min(all[0], far), Math.max(all[1], far)] : all), [Infinity, 0]);
+      spans[n] = [near[0] - 60, near[1] + 60, NaN];
       lines[n].forEach((line) => {
         line.setAttribute('d', d);
-        line.setAttribute('transform', `translate(0 ${shift})`);
+        line.setAttribute('transform', `translate(0 ${-from})`);
       });
     });
-    length = lines[0][0].getTotalLength();
-    heights = Array.from({ length: Math.ceil(length / STEP) }, (_, n) => lines[0][0].getPointAtLength(n * STEP).y);
+    length = px[px.length - 1][2];
+    heights = Array.from({ length: Math.ceil(length / STEP) }, (_, n) => at(n * STEP).y);
     planWay();
-    lines.flat().forEach((el) => { el.style.strokeDasharray = `${length} ${length + 60}`; });
+    // Its length by our count, so the dashes and the flame agree.
+    lines.flat().forEach((el) => {
+      el.setAttribute('pathLength', length);
+      el.style.strokeDasharray = `${length} ${length + 60}`;
+    });
     ridden = Math.min(ridden, length);
     wakes.forEach((it) => {
       const box = it.el.getBoundingClientRect();
@@ -501,10 +543,15 @@
     }, 1400);
   }
   function draw(speed) {
-    lines.flat().forEach((line) => { line.style.strokeDashoffset = length - ridden; });
+    spans.forEach((span, n) => {
+      const out = Math.max(span[0], Math.min(span[1], ridden));
+      if (out === span[2]) return;
+      span[2] = out;
+      lines[n].forEach((line) => { line.style.strokeDashoffset = length - Math.max(0, out); });
+    });
     // Without motion it stays on its candle.
     const along = calm.matches ? 0 : ridden;
-    const tip = lines[0][0].getPointAtLength(along);
+    const tip = at(along);
     // First the candle burns down under it, and what melts runs out as the ribbon; then it hops over onto the ribbon.
     const t = Math.min(1, along / BURN);
     const burn = Math.min(1, t / 0.74);
@@ -524,6 +571,12 @@
   function step(time) {
     const passed = Math.min(0.05, clock ? (time - clock) / 1000 : 1 / 60);
     clock = time;
+    // Left behind out of sight, it comes back in at the edge of the screen: no sprinting after the reader.
+    if (!eating && ridden > BURN) {
+      const here = at(ridden).y;
+      if (here < window.scrollY - 40) ridden = Math.max(ridden, Math.min(goal(), reach(window.scrollY - 30)));
+      else if (here > window.scrollY + window.innerHeight + 110) ridden = Math.min(ridden, Math.max(goal(), reach(window.scrollY + window.innerHeight + 100)));
+    }
     const left = goal() - ridden;
     if (Math.abs(left) < 0.6) {
       ridden += left;
@@ -548,7 +601,7 @@
     pace += (wanted - pace) * Math.min(1, passed * 6);
     ridden += Math.sign(left) * Math.min(Math.abs(left), pace * passed);
     const speed = pace / 60;
-    const before = lines[0][0].getPointAtLength(Math.max(0, ridden - 12));
+    const before = at(Math.max(0, ridden - 12));
     const [x, y, tip] = draw(speed);
     passing(y + mainTop, left > 0);
     body.style.rotate = ridden < BURN ? '' : `${(Math.max(-1, Math.min(1, (tip.x - before.x) / 12)) * Math.sign(left) * Math.min(16, speed * 1.6)).toFixed(1)}deg`;
@@ -629,12 +682,24 @@
         spark.classList.add('stained');
       }, 200);
     }, when));
-    body.animate([{ translate: '0 0', easing: 'ease-out' }, { translate: high, offset: 0.1, easing: 'ease-in' }, { translate: there, offset: 0.2 }, { translate: there, offset: 0.78, easing: 'ease-out' }, { translate: high, offset: 0.89, easing: 'ease-in' }, { translate: '0 0' }], { duration: 2000 }).onfinish = () => {
+    const trip = body.animate([{ translate: '0 0', easing: 'ease-out' }, { translate: high, offset: 0.1, easing: 'ease-in' }, { translate: there, offset: 0.2 }, { translate: there, offset: 0.78, easing: 'ease-out' }, { translate: high, offset: 0.89, easing: 'ease-in' }, { translate: '0 0' }], { duration: 2000 });
+    const done = () => {
+      if (!eating) return;
       eating = false;
       spark.classList.remove('eating');
       cheer();
       pull();
     };
+    trip.onfinish = done;
+    // The reader went on: it leaves the table and goes along.
+    const gone = () => {
+      if (eating && cake.getBoundingClientRect().top > 70) return;
+      window.removeEventListener('scroll', gone);
+      if (!eating) return;
+      trip.cancel();
+      done();
+    };
+    window.addEventListener('scroll', gone, { passive: true });
   }
 
   /** A spark left behind it. */
@@ -658,7 +723,13 @@
     pull();
     rest();
   }, { passive: true });
-  new ResizeObserver(layRibbon).observe($('#main'));
+  let laid = '';
+  new ResizeObserver(([{ contentRect }]) => {
+    const size = `${contentRect.width} ${contentRect.height}`;
+    if (size === laid) return;
+    laid = size;
+    layRibbon();
+  }).observe($('#main'));
 
   // ---- the look ----
   /** Every guest wears something of the look, behind the circle. */
@@ -795,7 +866,6 @@
       $(`#cups input[value="${earlier.id}"]`).checked = true;
     }, () => {}).then(() => root.classList.remove('dressing'));
   else root.classList.remove('dressing');
-  layRibbon();
+  // The observer above lays the ribbon with the first layout, and again whenever the page's size changes.
   LOOK.keepSettled();
-  if (document.fonts) document.fonts.ready.then(layRibbon);
 })();
