@@ -33,7 +33,7 @@ textarea.text-in { border-radius: 22px; line-height: 1.5; resize: vertical; }
 .calc-note { margin-top: 18px; padding-inline-end: 92px; font-size: 14px; line-height: 1.45; color: var(--card-soft); }
 
 /* ---- the tools ---- */
-.tools .more { --over: var(--g0); }
+.tools .more { --over: var(--g0); --d: var(--pic-d0); }
 .tools .more > .wrap { padding-bottom: 130px; }
 .tool .row { min-height: 0; align-items: start; padding-bottom: 110px; }
 .tool .words { position: sticky; top: 120px; padding-top: 34px; }

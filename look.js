@@ -27,32 +27,25 @@
     script.onerror = failed;
     document.head.appendChild(script);
   }));
+  const PICTURES = ['d0', 'd1', 'd2', 'd3', 'd4', 'bar', 'phone', 'ground', 'card'];
+  const picture = (id, name) => `${here}pics/${id}/${name}.svg`;
   function paint(theme) {
-    const set = (name, value) => root.style.setProperty(name, value);
-    const own = theme.id === 'lahgog';
     root.dataset.look = theme.id;
     root.style.colorScheme = theme.look;
-    theme.layers.forEach(([ground, ink], n) => { set(`--g${n}`, ground); set(`--i${n}`, ink); });
-    theme.b.forEach((color, n) => set(`--b${n + 1}`, color));
-    theme.k.forEach((color, n) => set(`--k${n + 1}`, color));
-    theme.s.forEach((color, n) => set(`--s${n + 1}`, color));
-    [['--card', '--card-ink', '--card-soft'], ['--accent', '--on-accent'], ['--rib0', '--rib']].forEach((names, i) => names.forEach((name, n) => set(name, [theme.surface, theme.accent, theme.ribbon][i][n])));
-    set('--cap', theme.cap);
-    set('--cap-ink', theme.capInk);
-    set('--bar', theme.bar[0]);
-    set('--bar-ink', theme.bar[1]);
-    set('--groove', theme.shade);
-    set('--deep', theme.look === 'dark' ? '#000000' : theme.surface[1]);
-    set('--lit', theme.look === 'dark' ? 0.2 : 0.6);
-    set('--on-b2', theme.onB2);
-    // The drawn phone's bar: the app's, or the page's own coral.
-    set('--ptop', own ? theme.cup[1] : theme.bar[0]);
-    set('--ptop-ink', own ? theme.layers[0][1] : theme.bar[1]);
-    set('--stripe', own ? '#C81E4F' : '#FFFFFF');
+    Object.entries(theme.v).forEach(([name, value]) => root.style.setProperty(name, value));
+    PICTURES.forEach((name) => root.style.setProperty(`--pic-${name}`, `url("${picture(theme.id, name)}")`));
   }
+  /** The first screen's pictures, ready before the look is shown; never waits long for them. */
+  const fetched = (theme) => Promise.race([
+    Promise.all(['pour', 'bar', 'phone', 'card', 'd0'].map((name) => {
+      const image = new Image();
+      image.src = picture(theme.id, name);
+      return image.decode().catch(() => {});
+    })),
+    new Promise((done) => setTimeout(done, 1200)),
+  ]);
   const svg = (box, inner) => `<svg viewBox="${box}" aria-hidden="true">${inner}</svg>`;
   const puck = (art) => svg('-28 -28 56 56', `<circle r="28" fill="var(--accent)"/>${art.button}<path d="M0-7V7M-6 1.500 0 7.500 6 1.500M-7 12.500H7" fill="none" stroke="var(--on-accent)" stroke-width="3.200" stroke-linecap="round" stroke-linejoin="round"/>`);
-  const head = (art) => (art.head ? svg('0 0 1920 34', art.head) : '');
 
   /**
    * The loose pieces at the top keep off everything there is to read or press. Each goes to the free place nearest to its
@@ -118,7 +111,7 @@
     // (Not fonts.ready: asking for it makes the browser lay the page out at once.)
     if (document.fonts) document.fonts.addEventListener('loadingdone', settle);
   }
-  window.LAHGOG_LOOK = { kept, keep, load, paint, puck, head, settle, keepSettled };
+  window.LAHGOG_LOOK = { kept, keep, load, paint, picture, fetched, puck, settle, keepSettled };
 
   // A page that opens in another look waits for it a moment, so the first one doesn't flash by.
   if (kept()) {

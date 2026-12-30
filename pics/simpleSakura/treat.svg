@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs>
+    <filter id="puff" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="3.2" result="round"/>
+      <feDiffuseLighting in="round" surfaceScale="5" diffuseConstant="1.2" lighting-color="#fff" result="light"><feDistantLight azimuth="240" elevation="56"/></feDiffuseLighting>
+      <feColorMatrix in="light" values=".32 0 0 0 .7 0 .52 0 0 .5 0 0 .48 0 .54 0 0 0 1 0" result="warm"/>
+      <feComposite in="warm" in2="SourceGraphic" operator="arithmetic" k1="1" result="shaded"/>
+      <feComposite in="shaded" in2="SourceAlpha" operator="in" result="body"/>
+      <feSpecularLighting in="round" surfaceScale="5" specularConstant="0.75" specularExponent="26" lighting-color="#fff" result="gloss"><feDistantLight azimuth="240" elevation="48"/></feSpecularLighting>
+      <feComposite in="gloss" in2="SourceAlpha" operator="in" result="shine"/>
+      <feMerge><feMergeNode in="body"/><feMergeNode in="shine"/></feMerge>
+    </filter>
+    <filter id="puffThin" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="1.7" result="round"/>
+      <feDiffuseLighting in="round" surfaceScale="2.6" diffuseConstant="1.2" lighting-color="#fff" result="light"><feDistantLight azimuth="240" elevation="56"/></feDiffuseLighting>
+      <feColorMatrix in="light" values=".32 0 0 0 .7 0 .52 0 0 .5 0 0 .48 0 .54 0 0 0 1 0" result="warm"/>
+      <feComposite in="warm" in2="SourceGraphic" operator="arithmetic" k1="1" result="shaded"/>
+      <feComposite in="shaded" in2="SourceAlpha" operator="in" result="body"/>
+      <feSpecularLighting in="round" surfaceScale="2.6" specularConstant="0.7" specularExponent="24" lighting-color="#fff" result="gloss"><feDistantLight azimuth="240" elevation="48"/></feSpecularLighting>
+      <feComposite in="gloss" in2="SourceAlpha" operator="in" result="shine"/>
+      <feMerge><feMergeNode in="body"/><feMergeNode in="shine"/></feMerge>
+    </filter>
+    <pattern id="stripes" width="13" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)"><rect width="13" height="13" fill="#FFF8F2"/><rect width="13" height="6.5" fill="#F29BB0"/></pattern>
+    <radialGradient id="glow" cx=".5" cy=".62" r=".62"><stop offset=".45" stop-color="#FFF3D0"/><stop offset="1" stop-color="#FFDD85"/></radialGradient>
+    <linearGradient id="fire" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD34D"/><stop offset=".55" stop-color="#FFB52E"/><stop offset="1" stop-color="#FF8A3C"/></linearGradient>
+  </defs><g filter="url(#puffThin)"><path d="M22 96 84 6" stroke="#A9745C" stroke-width="5" stroke-linecap="round"/></g><g filter="url(#puff)"><circle cx="36" cy="74" r="18" fill="#B98472"/></g><g filter="url(#puff)"><circle cx="52" cy="50" r="18" fill="#FFF8F2"/></g><g filter="url(#puff)"><circle cx="68" cy="27" r="18" fill="#F6A9BC"/></g><g filter="url(#puffThin)"><ellipse cx="0" cy="-8.68" rx="5.88" ry="7.840000000000001" fill="#FBC9D5" transform="translate(26 28) rotate(0)"/><ellipse cx="0" cy="-8.68" rx="5.88" ry="7.840000000000001" fill="#FBC9D5" transform="translate(26 28) rotate(72)"/><ellipse cx="0" cy="-8.68" rx="5.88" ry="7.840000000000001" fill="#FBC9D5" transform="translate(26 28) rotate(144)"/><ellipse cx="0" cy="-8.68" rx="5.88" ry="7.840000000000001" fill="#FBC9D5" transform="translate(26 28) rotate(216)"/><ellipse cx="0" cy="-8.68" rx="5.88" ry="7.840000000000001" fill="#FBC9D5" transform="translate(26 28) rotate(288)"/></g><circle cx="26" cy="28" r="3.64" fill="#C9445F"/><g filter="url(#puffThin)"><ellipse cx="0" cy="-8.06" rx="5.46" ry="7.280000000000001" fill="#F29BB0" transform="translate(78 78) rotate(0)"/><ellipse cx="0" cy="-8.06" rx="5.46" ry="7.280000000000001" fill="#F29BB0" transform="translate(78 78) rotate(72)"/><ellipse cx="0" cy="-8.06" rx="5.46" ry="7.280000000000001" fill="#F29BB0" transform="translate(78 78) rotate(144)"/><ellipse cx="0" cy="-8.06" rx="5.46" ry="7.280000000000001" fill="#F29BB0" transform="translate(78 78) rotate(216)"/><ellipse cx="0" cy="-8.06" rx="5.46" ry="7.280000000000001" fill="#F29BB0" transform="translate(78 78) rotate(288)"/></g><circle cx="78" cy="78" r="3.38" fill="#C9445F"/><g filter="url(#puffThin)"><path d="M10 58C16 54 22 58 20 64 14 66 9 63 10 58Z" fill="#FBD0D9"/></g></svg>

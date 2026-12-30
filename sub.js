@@ -15,8 +15,6 @@
     LOOK.load(id).then(() => {
       const art = window.LAHGOG_ART[id];
       LOOK.paint(window.LAHGOG_LOOKS[id]);
-      document.getElementById('edge').innerHTML = art.edge;
-      all('.ground svg').forEach((el) => { el.innerHTML = art.base; });
       all('.fabric svg').forEach((el, n) => {
         // Low in the card, where no words begin.
         const low = art.cards.filter(([corner]) => corner !== 'tl');
@@ -32,7 +30,6 @@
         el.innerHTML = shapes;
       });
       LOOK.settle();
-      document.querySelector('.bar').insertAdjacentHTML('beforeend', `<div class="head" aria-hidden="true">${LOOK.head(art)}</div>`);
       puck = LOOK.puck(art);
       pucks();
     }, () => {}).then(() => document.documentElement.classList.remove('dressing'));

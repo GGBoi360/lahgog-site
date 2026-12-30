@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><style>.lit{display:none}</style><defs>
+    <filter id="puff" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="3.2" result="round"/>
+      <feDiffuseLighting in="round" surfaceScale="5" diffuseConstant="1.2" lighting-color="#fff" result="light"><feDistantLight azimuth="240" elevation="56"/></feDiffuseLighting>
+      <feColorMatrix in="light" values=".32 0 0 0 .7 0 .52 0 0 .5 0 0 .48 0 .54 0 0 0 1 0" result="warm"/>
+      <feComposite in="warm" in2="SourceGraphic" operator="arithmetic" k1="1" result="shaded"/>
+      <feComposite in="shaded" in2="SourceAlpha" operator="in" result="body"/>
+      <feSpecularLighting in="round" surfaceScale="5" specularConstant="0.75" specularExponent="26" lighting-color="#fff" result="gloss"><feDistantLight azimuth="240" elevation="48"/></feSpecularLighting>
+      <feComposite in="gloss" in2="SourceAlpha" operator="in" result="shine"/>
+      <feMerge><feMergeNode in="body"/><feMergeNode in="shine"/></feMerge>
+    </filter>
+    <filter id="puffThin" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="1.7" result="round"/>
+      <feDiffuseLighting in="round" surfaceScale="2.6" diffuseConstant="1.2" lighting-color="#fff" result="light"><feDistantLight azimuth="240" elevation="56"/></feDiffuseLighting>
+      <feColorMatrix in="light" values=".32 0 0 0 .7 0 .52 0 0 .5 0 0 .48 0 .54 0 0 0 1 0" result="warm"/>
+      <feComposite in="warm" in2="SourceGraphic" operator="arithmetic" k1="1" result="shaded"/>
+      <feComposite in="shaded" in2="SourceAlpha" operator="in" result="body"/>
+      <feSpecularLighting in="round" surfaceScale="2.6" specularConstant="0.7" specularExponent="24" lighting-color="#fff" result="gloss"><feDistantLight azimuth="240" elevation="48"/></feSpecularLighting>
+      <feComposite in="gloss" in2="SourceAlpha" operator="in" result="shine"/>
+      <feMerge><feMergeNode in="body"/><feMergeNode in="shine"/></feMerge>
+    </filter>
+    <pattern id="stripes" width="13" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)"><rect width="13" height="13" fill="#EEF0FF"/><rect width="13" height="6.5" fill="#8C9BFF"/></pattern>
+    <radialGradient id="glow" cx=".5" cy=".62" r=".62"><stop offset=".45" stop-color="#FFF3D0"/><stop offset="1" stop-color="#FFDD85"/></radialGradient>
+    <linearGradient id="fire" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD34D"/><stop offset=".55" stop-color="#FFB52E"/><stop offset="1" stop-color="#FF8A3C"/></linearGradient>
+  </defs><g filter="url(#puff)"><path d="M60 10A36 36 0 1 0 82 64 30 30 0 1 1 60 10Z" fill="#FFD98A"/></g><path d="M31 48Q35 53 39 48" fill="none" stroke="#6B4A1E" stroke-width="3" stroke-linecap="round"/><path d="M36 60Q40 63 44 60" fill="none" stroke="#6B4A1E" stroke-width="2.600" stroke-linecap="round"/><circle cx="29" cy="57" r="3.4" fill="#FF9C8A"/><g filter="url(#puff)"><path d="M18 92C6 92 6 77 18 77 19 67 34 65 38 74 43 64 60 65 62 75 70 68 82 72 81 80 92 80 92 92 82 92Z" fill="#DDE3FF"/></g><g filter="url(#puffThin)"><path d="M74 14 78 24 88 25 80 32 83 42 74 36 65 42 68 32 60 25 70 24Z" fill="#FFF0BF"/></g><g filter="url(#puffThin)"><circle cx="90" cy="50" r="3" fill="#AAB6FF"/></g></svg>

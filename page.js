@@ -12,6 +12,7 @@
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
   const $ = (selector) => document.querySelector(selector);
   const all = (selector) => Array.from(document.querySelectorAll(selector));
+  const treat = (id, name = 'treat') => `<img class="treatart" src="${LOOK.picture(id, name)}" alt="" width="100" height="100" />`;
   const svg = (box, inner, name) => `<svg${name ? ` class="${name}"` : ''} viewBox="${box}" aria-hidden="true">${inner}</svg>`;
   /** Runs a CSS entrance again on an element that already had it. */
   const replay = (el, name) => {
@@ -23,7 +24,7 @@
   // ---- our own symbols ----
   if (!document.getElementById('puff')) document.body.insertAdjacentHTML('afterbegin', SIGNS.defs);
   const sign = (name) => `<i data-sign="${name}">${SIGNS.draw(name)}</i>`;
-  all('[data-sign]').forEach((el) => { el.innerHTML = SIGNS.draw(el.dataset.sign); });
+  all('[data-sign]').forEach((el) => { if (!el.firstChild) el.innerHTML = SIGNS.draw(el.dataset.sign); });
 
   // ---- dates: real ones, from today ----
   const ONES = ['', 'א', 'ב', 'ג', 'ד', 'ה', 'ו', 'ז', 'ח', 'ט'];
@@ -188,12 +189,12 @@
   // ---- the pieces that fly ----
   let worn = THEMES[0];
   const piece = (n) => ART[worn.id].pieces[n % 6];
-  function fly(n, frames, options, treat) {
+  function fly(n, frames, options, sweet) {
     const [w, h, shapes] = piece(n);
     const el = document.createElement('div');
-    el.className = treat ? 'fly treats' : 'fly';
-    el.innerHTML = treat ? treat[0] : svg(`0 0 ${w} ${h}`, shapes);
-    const [wide, high] = treat ? [treat[1], treat[1]] : [w * 1.3, h * 1.3];
+    el.className = sweet ? 'fly treats' : 'fly';
+    el.innerHTML = sweet ? sweet[0] : svg(`0 0 ${w} ${h}`, shapes);
+    const [wide, high] = sweet ? [sweet[1], sweet[1]] : [w * 1.3, h * 1.3];
     el.firstChild.style.cssText = `width:${wide}px;height:${high}px;overflow:visible`;
     document.body.appendChild(el);
     el.animate(frames, { fill: 'both', ...options }).onfinish = () => el.remove();
@@ -224,12 +225,12 @@
     for (let n = 0; n < 48; n++) {
       const x = Math.random() * window.innerWidth;
       const turn = Math.random() * 360;
-      const treat = n % 3 === 0;
-      const size = treat ? 44 + Math.random() * 34 : 0;
+      const sweet = n % 3 === 0;
+      const size = sweet ? 44 + Math.random() * 34 : 0;
       fly(n, [
         { transform: `translate(${x}px,-90px) rotate(${turn}deg)` },
         { transform: `translate(${x + (Math.random() - 0.5) * 160}px,${window.innerHeight + 60}px) rotate(${turn + (Math.random() - 0.5) * 500}deg)` },
-      ], { duration: 1900 + Math.random() * 1300, delay: Math.random() * 1300, easing: 'cubic-bezier(.4,.1,.8,.8)' }, treat && [SIGNS.treat(THEMES[(n / 3) % THEMES.length].id), size]);
+      ], { duration: 1900 + Math.random() * 1300, delay: Math.random() * 1300, easing: 'cubic-bezier(.4,.1,.8,.8)' }, sweet && [treat(THEMES[(n / 3) % THEMES.length].id), size]);
     }
   }
 
@@ -238,8 +239,8 @@
   spark.className = 'spark';
   spark.setAttribute('aria-hidden', 'true');
   spark.innerHTML = SIGNS.spark;
+  spark.style.visibility = 'hidden'; // until its way is known: the page's own flame is on the candle
   $('#main').prepend(spark);
-  $('.first').remove();
   const body = spark.firstChild;
   const eyes = spark.querySelector('.eyes');
   /** Happy for a moment: closed eyes and a hop. */
@@ -716,6 +717,7 @@
     el.animate([{ transform: `translate(${x}px,${y - 16}px) rotate(135deg) scale(${size})`, opacity: 1 }, { transform: `translate(${x + side}px,${y - 34 - Math.random() * 20}px) rotate(135deg) scale(0)`, opacity: 0.6 }], { duration: 620, easing: 'ease-out' }).onfinish = () => el.remove();
   }
   function pull() {
+    if (!laid) return;
     if (calm.matches) {
       ridden = length;
       draw(0);
@@ -728,11 +730,14 @@
     rest();
   }, { passive: true });
   let laid = '';
-  new ResizeObserver(([{ contentRect }]) => {
+  const follow = () => new ResizeObserver(([{ contentRect }]) => {
     const size = `${contentRect.width} ${contentRect.height}`;
     if (size === laid) return;
     laid = size;
     layRibbon();
+    if (!$('.first')) return;
+    $('.first').remove();
+    spark.style.visibility = '';
   }).observe($('#main'));
 
   // ---- the look ----
@@ -747,13 +752,8 @@
   function wear(theme) {
     worn = theme;
     const art = ART[theme.id];
-    LOOK.paint(theme);
-    all('.drip, .pedge').forEach((el) => { el.innerHTML = svg('0 0 1000 34', art.edge); });
-    $('.ground').innerHTML = svg('0 0 1000 30', art.base);
-    $('.pbase').innerHTML = svg('0 0 240 30', art.small);
-    // The app's bar, whole; the page's own look keeps its glaze.
-    $('.bar > .head').innerHTML = LOOK.head(art);
-    $('.ptop > .head').innerHTML = art.phead && svg('0 0 330 34', art.phead);
+    // The page comes dressed in its own look.
+    if (root.dataset.look !== theme.id) LOOK.paint(theme);
     all('.puck').forEach((el) => { el.innerHTML = LOOK.puck(art); });
     dress();
     // Each card gets a corner of its own: the list the upper one, where it has no words.
@@ -765,7 +765,8 @@
       if (old) old.remove();
       el.insertAdjacentHTML('afterbegin', `<div class="fabric" aria-hidden="true"><svg class="${corner}">${drawing}</svg></div>`);
     });
-    $('#dockButton').innerHTML = $('#treat').innerHTML = SIGNS.treat(theme.id);
+    $('#dockButton').innerHTML = treat(theme.id);
+    $('#treat').innerHTML = treat(theme.id, 'end');
     scatter();
   }
 
@@ -775,6 +776,7 @@
     const mine = ++turn;
     try {
       await LOOK.load(theme.id);
+      await LOOK.fetched(theme);
     } catch {
       // No drawings, no change: put the mark back on the look that is worn.
       if (mine === turn) $(`#cups input[value="${worn.id}"]`).checked = true;
@@ -790,10 +792,7 @@
     pour.className = 'pour';
     pour.setAttribute('aria-hidden', 'true');
     pour.style.setProperty('--over', theme.cup[1]);
-    pour.style.setProperty('--shade', `color-mix(in srgb, ${theme.cup[1]} 80%, ${theme.look === 'dark' ? '#000000' : theme.surface[1]})`);
-    theme.b.forEach((color, n) => pour.style.setProperty(`--b${n + 1}`, color));
-    theme.k.forEach((color, n) => pour.style.setProperty(`--k${n + 1}`, color));
-    pour.innerHTML = svg('0 0 1000 34', ART[theme.id].edge);
+    pour.innerHTML = `<img src="${LOOK.picture(theme.id, 'pour')}" alt="" />`;
     document.body.appendChild(pour);
     await pour.animate([{ transform: 'translateY(calc(-100% - 140px))' }, { transform: 'none' }], { duration: 520, easing: 'cubic-bezier(.5,0,.5,1)', fill: 'both' }).finished;
     if (mine !== turn) return;
@@ -837,7 +836,7 @@
   const cups = $('#cups');
   THEMES.forEach((theme, n) => {
     const label = document.createElement('label');
-    label.innerHTML = `<input type="radio" name="look" value="${theme.id}"${n ? '' : ' checked'} />${SIGNS.treat(theme.id)}<span></span>`;
+    label.innerHTML = `<input type="radio" name="look" value="${theme.id}"${n ? '' : ' checked'} />${treat(theme.id)}<span></span>`;
     label.lastChild.textContent = theme.name;
     label.firstChild.addEventListener('change', () => choose(theme));
     cups.appendChild(label);
@@ -870,6 +869,21 @@
       $(`#cups input[value="${earlier.id}"]`).checked = true;
     }, () => {}).then(() => root.classList.remove('dressing'));
   else root.classList.remove('dressing');
-  // The observer above lays the ribbon with the first layout, and again whenever the page's size changes.
   LOOK.keepSettled();
+
+  // ---- the rest of the page, in the browser's spare moments: a part at a time, then the ribbon through all of them ----
+  const spare = window.requestIdleCallback ? (job) => window.requestIdleCallback(job, { timeout: 400 }) : (job) => setTimeout(job, 30);
+  function prepare(list) {
+    if (!list.length) {
+      root.classList.add('ready');
+      follow();
+      return;
+    }
+    spare(() => {
+      list[0].style.contentVisibility = 'visible';
+      void list[0].offsetHeight;
+      prepare(list.slice(1));
+    });
+  }
+  prepare(parts.slice(1));
 })();
