@@ -18,6 +18,8 @@
     '<select class="text-in" id="gbDay" aria-label="יום"><option value="">יום</option></select>' +
     '<select class="text-in" id="gbMonth" aria-label="חודש"><option value="">חודש</option></select>' +
     '<input class="text-in" id="gbYear" type="number" inputmode="numeric" min="1900" placeholder="שנה (לא חובה)" aria-label="שנה, לא חובה" /></div>' +
+    // Closed until it is pressed: a year that was typed stays here (owner, 2026-12-30; the app's form does the same).
+    '<button class="year-eye" id="gbEye" type="button" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="lid" d="M3 11Q12 19 21 11M6 14.500 4.500 17M12 16V19M18 14.500 19.500 17"/><path class="open" d="M2.500 12Q12 3 21.500 12 12 21 2.500 12Z"/><circle class="open" cx="12" cy="12" r="3"/></svg><span></span></button>' +
     '<label class="check"><input id="gbSunset" type="checkbox" /> אחרי השקיעה</label>' +
     '<p class="g-error" id="gbError" role="alert" hidden></p>' +
     '<button class="go-btn" id="gbSend" type="submit">להוסיף</button>' +
@@ -77,9 +79,17 @@
         ul.hidden = !mine.length;
         $('gbSend').textContent = changing ? 'לשמור' : mine.length ? 'להוסיף עוד אחד' : 'להוסיף';
       }
+      var shown = false;
+      function eye() {
+        $('gbEye').hidden = !$('gbYear').value;
+        $('gbEye').setAttribute('aria-pressed', String(shown));
+        $('gbEye').lastChild.textContent = shown ? 'הקבוצה תראה את השנה' : 'השנה לא תוצג לקבוצה';
+      }
       function clear() {
         changing = null;
         $('gbForm').reset();
+        shown = false;
+        eye();
       }
       function edit(it) {
         changing = it;
@@ -87,6 +97,8 @@
         $('gbDay').value = String(it.birth.day);
         $('gbMonth').value = String(it.birth.month);
         $('gbYear').value = it.birth.year || '';
+        shown = Boolean(it.birth.year);
+        eye();
         $('gbSunset').checked = Boolean(it.birth.afterSunset);
         $('gbSaved').textContent = '';
         $('gbError').hidden = true;
@@ -131,6 +143,11 @@
         for (var d = 1; d <= 31; d++) option($('gbDay'), d, String(d));
         MONTHS.forEach(function (name, i) { option($('gbMonth'), i + 1, name); });
         draw();
+        $('gbYear').addEventListener('input', eye);
+        $('gbEye').addEventListener('click', function () {
+          shown = !shown;
+          eye();
+        });
         $('gbForm').addEventListener('submit', function (event) {
           event.preventDefault();
           var name = $('gbName').value.replace(/\s+/g, ' ').trim();
@@ -143,7 +160,7 @@
           if (year !== undefined && (isNaN(year) || year < 1900 || year > new Date().getFullYear())) return fail('השנה לא נראית נכונה. אפשר גם להשאיר אותה ריקה.');
           if (day > daysIn(month, year)) return fail('אין יום כזה בחודש הזה.');
           var birth = { calendar: 'gregorian', day: day, month: month };
-          if (year !== undefined) birth.year = year;
+          if (year !== undefined && shown) birth.year = year;
           if ($('gbSunset').checked) birth.afterSunset = true;
           var it = changing;
           $('gbSend').disabled = true;
