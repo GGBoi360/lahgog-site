@@ -4,13 +4,13 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>תופסים את הלהבה: המשחק היומי של לחגוג</title>
-    <meta name="description" content="הלהבה קופצת בין הנרות, ואתם תופסים אותה בזמן. משחק אחד ביום, אותו משחק לכולם, וטבלה של היום." />
+    <title>המשחק היומי של לחגוג</title>
+    <meta name="description" content="משחק קצר אחד ביום, אותו משחק לכולם: תופסים את הלהבה, או מורידים את השוקולד מהאש בדיוק בזמן. וטבלה של היום." />
     <link rel="canonical" href="https://lahgog.app/game" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="לחגוג" />
     <meta property="og:title" content="כמה נקודות תעשו היום?" />
-    <meta property="og:description" content="תופסים את הלהבה על העוגה. משחק אחד ביום, אותו משחק לכולם." />
+    <meta property="og:description" content="משחק קצר אחד ביום, אותו משחק לכולם." />
     <meta property="og:url" content="https://lahgog.app/game" />
     <meta property="og:image" content="https://lahgog.app/og-game.png" />
     <meta property="og:image:width" content="1200" />
@@ -24,10 +24,10 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#FFF7F2" />
     <link rel="preload" href="/fonts/fredoka-600.woff" as="font" type="font/woff" crossorigin />
-    <link rel="stylesheet" href="/page.css" />
-    <link rel="stylesheet" href="/sub.css" />
-    <link rel="stylesheet" href="/game.css" />
-    <script src="/look.js"></script>
+    <link rel="stylesheet" href="/page.5adf426c.css" />
+    <link rel="stylesheet" href="/sub.77995502.css" />
+    <link rel="stylesheet" href="/game.c276c49f.css" />
+    <script src="/look.c20078b6.js"></script>
   </head>
   <body class="gaming">
     <a class="skip" href="#main">דילוג לתוכן</a>
@@ -83,7 +83,8 @@
     <main id="main">
       <section class="part play">
         <div class="arena" id="game">
-      <canvas id="view" role="img" aria-label="עוגה עם נרות, ולהבה שקופצת ביניהם"></canvas>
+      <h1 class="sr">המשחק היומי של לחגוג</h1>
+      <canvas id="view" role="img" aria-label="המשחק"></canvas>
       <div class="g-hud" id="hud" hidden>
         <p class="g-points"><b id="points">0</b><span>נקודות</span><i id="times" hidden></i></p>
         <p class="g-time" id="time"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="35"/><circle id="ring" cx="40" cy="40" r="35" pathLength="100"/></svg><b id="clock">30</b><span class="sr">שניות</span></p>
@@ -93,20 +94,21 @@
         <button type="button" id="sound" aria-pressed="true" aria-label="צלילים"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500V14.500H7.500L12 18.500V5.500L7.500 9.500Z"/><path class="on" d="M15.500 9Q17.500 12 15.500 15M18 6.500Q21.500 12 18 17.500"/><path class="off" d="M16 9.500 21 14.500M21 9.500 16 14.500"/></svg></button>
         <button type="button" id="stop" aria-label="עצירה" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.500 6V18M15.500 6V18"/></svg></button>
       </div>
+      <div class="g-lift" id="lift" hidden><button type="button">להוריד מהאש</button><button type="button" hidden>להוריד מהאש</button></div>
       <div class="g-shout" id="shout" role="status"></div>
 
       <section class="g-screen g-home" id="home">
-        <h1>תופסים את הלהבה</h1>
+        <h2 id="gameTitle">המשחק היומי</h2>
         <p class="g-day" id="day"></p>
         <p class="g-dare" id="dare" hidden></p>
         <button class="g-play" id="start" type="button">לשחק</button>
-        <p class="g-once">30 שניות, משחק אחד ביום, אותו משחק לכולם.<br />התוצאה נכנסת לטבלה, בלי שם אם לא בחרתם כינוי.</p>
+        <p class="g-once"><span id="once">משחק אחד ביום, אותו משחק לכולם.</span><br />התוצאה נכנסת לטבלה, בלי שם אם לא בחרתם כינוי.</p>
         <div class="g-links-of"><button type="button" id="openHow">איך משחקים</button><button type="button" id="openTable">הטבלה של היום</button></div>
       </section>
 
       <section class="g-screen g-how" id="how" aria-labelledby="howTitle" hidden>
         <h2 id="howTitle">איך משחקים</h2>
-        <ol id="steps">
+        <ol data-steps="flame">
           <li>
             <div class="g-demo g-hops" aria-hidden="true"><i class="g-wax"></i><i class="g-wax"></i><i class="g-wax"></i><i class="g-tapped"></i><i class="g-ember"></i></div>
             <h3>תופסים אותה על הנר</h3>
@@ -123,10 +125,48 @@
             <p>היא מתחרטת באוויר, צוללת לקרם ויוצאת במקום אחר, ולפעמים יש שתיים: הסגולה מזויפת. נר לא נכון עולה שנייה, והמזויפת שתיים.</p>
           </li>
         </ol>
+        <ol data-steps="choco" hidden>
+          <li>
+            <div class="g-demo g-dial" aria-hidden="true"><i class="g-case"></i><i class="g-mark"></i><i class="g-needle"></i><b>יעד 45°</b></div>
+            <h3>מורידים מהאש בזמן</h3>
+            <p>השוקולד מתחמם. מורידים אותו מהאש הכי קרוב ליעד שאפשר.</p>
+          </li>
+          <li hidden>
+            <div class="g-demo g-looks" aria-hidden="true"><figure><i></i><b>25°</b></figure><figure><i></i><b>32°</b></figure><figure><i></i><b>45°</b></figure><figure><i></i><b>57°</b></figure></div>
+            <h3>האדים מסתירים את המדחום</h3>
+            <p>באמצע הדרך כבר לא רואים אותו. ממשיכים לפי הקצב, הבועות והצליל: כל חום נראה תמיד אותו דבר.</p>
+          </li>
+          <li hidden>
+            <div class="g-demo g-sweets" aria-hidden="true"><figure><i></i><b>בול</b></figure><figure><i></i><b>1.5°</b></figure><figure><i></i><b>4°</b></figure><figure><i></i><b>נשרף</b></figure></div>
+            <h3>חמישה סירים, ובכל אחד הפתעה</h3>
+            <p>אחד מתחמם יותר ויותר מהר, באחד מישהו נוגע באש, פעם יש שניים יחד, ובסוף אין מדחום בכלל. מי שמדייק עד 0.3 מעלות מקבל שוקולד זהב.</p>
+          </li>
+        </ol>
         <div class="g-pages" id="pages" aria-hidden="true"><i></i><i></i><i></i></div>
         <button class="g-play" id="nextStep" type="button">הלאה</button>
-        <p class="g-keys">במקלדת: לוחצים על המקש שכתוב ליד הנר.</p>
+        <p class="g-keys"><span data-keys="flame">במקלדת: לוחצים על המקש שכתוב ליד הנר.</span><span data-keys="choco">במקלדת: רווח. בשני סירים: 1 לשמאלי, 2 לימני.</span></p>
       </section>
+
+      <section class="g-screen g-broken" id="broken" hidden>
+        <h2>המשחק לא נטען</h2>
+        <p>אפשר לנסות שוב, או לפתוח את הקישור בדפדפן אחר.</p>
+        <a class="g-play" id="again" href="/game">לנסות שוב</a>
+        <div class="g-links-of" id="chrome" hidden><a href="intent://lahgog.app/game#Intent;scheme=https;package=com.android.chrome;end">לפתוח בכרום</a></div>
+      </section>
+      <script>
+        // If the game didn't start (an old browser, a file that didn't arrive), it says so instead of a button that does nothing.
+        (function () {
+          function broken() {
+            if (window.LahgogStarted) return;
+            document.getElementById('home').hidden = true;
+            document.getElementById('broken').hidden = false;
+            document.getElementById('chrome').hidden = !/Android/.test(navigator.userAgent) || (/Chrome\//.test(navigator.userAgent) && !/SamsungBrowser|; wv|FBAN|FBAV|Instagram/.test(navigator.userAgent));
+          }
+          // Captured, so that a script that didn't arrive counts too (a picture doesn't).
+          window.addEventListener('error', function (e) { if (e.target === window || e.target.tagName === 'SCRIPT') setTimeout(broken, 300); }, true);
+          setTimeout(broken, 9000);
+        })();
+      </script>
 
       <section class="g-screen" id="pause" hidden>
         <h2>עצרנו את השעון</h2>
@@ -186,10 +226,10 @@
         <p class="legal"><bdi>Google Play</bdi> הוא סימן מסחרי של <bdi>Google LLC</bdi>.</p>
       </div>
     </footer>
-    <script src="/signs.js"></script>
-    <script src="/sub-art.js"></script>
-    <script src="/sub.js"></script>
-    <script src="/flame-rules.js"></script>
-    <script src="/flame-game.js"></script>
+    <script src="/signs.8572a23d.js"></script>
+    <script src="/sub-art.9f427d9f.js"></script>
+    <script src="/sub.f0284eda.js"></script>
+    <script src="/game-days.96fb3160.js"></script>
+    <script src="/game-shell.4b724d62.js"></script>
   </body>
 </html>

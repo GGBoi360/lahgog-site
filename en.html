@@ -444,7 +444,7 @@ body { font-size: 16px; }
   'use strict';
   const root = document.documentElement;
   const KEY = 'lahgog.look';
-  const here = document.currentScript.src.replace(/look\.js.*$/, '');
+  const here = document.currentScript.src.replace(/look[.\w]*\.js.*$/, '');
   window.LAHGOG_ART = window.LAHGOG_ART || {};
   window.LAHGOG_LOOKS = {};
 
@@ -462,7 +462,7 @@ body { font-size: 16px; }
   /** A look's drawings and colors come in one file, only when it is worn. */
   const load = (id) => (window.LAHGOG_ART[id] ? Promise.resolve() : new Promise((done, failed) => {
     const script = document.createElement('script');
-    script.src = `${here}themes/${id}.js`;
+    script.src = `${here}themes/${id}.js?v=5c8276bc`;
     script.onload = done;
     script.onerror = failed;
     document.head.appendChild(script);
@@ -559,9 +559,9 @@ body { font-size: 16px; }
     setTimeout(() => root.classList.remove('dressing'), 2500);
   }
 })();</script>
-    <link rel="preload" href="/signs.js" as="script" />
-    <link rel="preload" href="/themes.js" as="script" />
-    <link rel="preload" href="/page.en.js" as="script" />
+    <link rel="preload" href="/signs.8572a23d.js" as="script" />
+    <link rel="preload" href="/themes.e6ab22fa.js" as="script" />
+    <link rel="preload" href="/page.en.c6937395.js" as="script" />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -809,6 +809,6 @@ body { font-size: 16px; }
       <fieldset class="cups" id="cups"><legend class="sr">The page’s look</legend></fieldset>
     </aside>
 
-    <script>requestAnimationFrame(function () { setTimeout(function () { ["/signs.js","/themes.js","/page.en.js"].forEach(function (src) { var el = document.createElement('script'); el.src = src; el.async = false; document.body.appendChild(el); }); }); });</script>
+    <script>requestAnimationFrame(function () { setTimeout(function () { ["/signs.8572a23d.js","/themes.e6ab22fa.js","/page.en.c6937395.js"].forEach(function (src) { var el = document.createElement('script'); el.src = src; el.async = false; document.body.appendChild(el); }); }); });</script>
   </body>
 </html>
