@@ -66,6 +66,7 @@
       ], { duration: 1500 + Math.random() * 700, fill: 'both' }).onfinish = () => el.remove();
     }
   }
+  window.LahgogBurst = burst; // the game's too
   function cheer(spark, many) {
     const body = spark.firstElementChild;
     const box = body.getBoundingClientRect();

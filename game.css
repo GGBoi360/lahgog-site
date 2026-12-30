@@ -1,0 +1,67 @@
+/* The daily game (/game), on top of page.css and sub.css. The scene is laid out left to right in every language. */
+.play { overflow: clip; }
+.play .game { position: relative; z-index: 2; max-width: 680px; padding-block: calc(var(--edge) + 26px) 104px; }
+.play h1 { font-size: clamp(32px, 5vw, 46px); text-align: center; }
+.board { position: relative; display: flex; justify-content: space-between; align-items: end; margin-top: 14px; padding-bottom: 16px; font-size: 18px; font-weight: 500; }
+.board b { font: 600 44px/1 var(--display); font-variant-numeric: tabular-nums; }
+.board p { position: relative; white-space: nowrap; }
+.fuse { position: absolute; inset-inline: 0; bottom: 0; height: 9px; border-radius: 5px; overflow: hidden; background: color-mix(in srgb, var(--i0) 18%, transparent); }
+.fuse span { display: block; height: 100%; border-radius: 5px; background: var(--i0); transform-origin: 100% 50%; }
+.late .timer b { animation: late 1s infinite; }
+@keyframes late { 50% { scale: 1.16; } }
+#cost { position: absolute; inset-inline-start: 100%; bottom: 8px; margin-inline-start: 10px; font: 600 26px/1 var(--display); direction: ltr; opacity: 0; }
+#cost.show { animation: cost 0.7s ease-out; }
+@keyframes cost { 0% { opacity: 1; } 100% { opacity: 0; transform: translateY(-26px); } }
+
+.scene { position: relative; height: clamp(370px, 58svh, 460px); margin-top: 6px; direction: ltr; touch-action: manipulation; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+.cake { position: absolute; inset-inline: 0; bottom: 0; }
+.cake svg, .berries svg { display: block; width: 100%; overflow: visible; }
+.cake { filter: drop-shadow(0 16px 12px rgb(var(--dark) / 0.24)); }
+/* The whole strip above a candle can be pressed, the flame on it too. */
+.gc { position: absolute; height: 250px; padding: 0; border: 0; background: none; translate: -50% 0; cursor: pointer; --tall: 100px; }
+.stick { position: absolute; left: 50%; bottom: 0; width: clamp(18px, 48%, 30px); height: var(--tall); translate: -50% 0; border-radius: 9px 9px 4px 4px; background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.45) 26%, transparent 52%, rgb(var(--dark) / 0.18)), repeating-linear-gradient(-24deg, #fff 0 12px, var(--accent) 12px 24px); box-shadow: 0 1px 0 rgb(var(--dark) / 0.25); }
+.stick::before { content: ''; position: absolute; left: 50%; top: -9px; width: 4px; height: 11px; margin-left: -2px; border-radius: 2px; background: #5a3426; }
+.light { position: absolute; left: 50%; bottom: calc(var(--tall) + 4px); width: 27px; margin-left: -13.5px; overflow: visible; transform-origin: 50% 100%; scale: 0; opacity: 0; transition: scale 0.16s cubic-bezier(0.2, 1.7, 0.4, 1), opacity 0.1s; filter: drop-shadow(0 0 9px rgb(255 190 70 / 0.8)); }
+.lit .light { scale: 1; opacity: 1; }
+.gc:focus-visible { outline: 3px solid var(--i0); outline-offset: -4px; border-radius: 16px; }
+.gc.no .stick { animation: no 0.3s; }
+@keyframes no { 25% { transform: translateX(-6px) rotate(-3deg); } 75% { transform: translateX(6px) rotate(3deg); } }
+.gc.whole .stick { animation: whole 0.45s; }
+@keyframes whole { 40% { transform: translateY(-20px); } }
+
+.flame, .fake { position: absolute; left: 0; top: 0; width: 0; height: 0; pointer-events: none; will-change: transform; }
+.flame svg, .fake svg { position: absolute; left: -31px; bottom: -3px; width: 62px; overflow: visible; }
+.flame svg { filter: drop-shadow(0 4px 4px rgb(var(--dark) / 0.28)); transform-origin: 50% 100%; }
+.fake { visibility: hidden; }
+.flame.caught svg { animation: caught 0.24s; }
+@keyframes caught { 40% { scale: 1.25; rotate: 8deg; } }
+.flame.caught .smile { animation: none; }
+.flame { z-index: 3; }
+.fake { z-index: 2; }
+.berries > div { position: absolute; z-index: 4; width: clamp(46px, 13%, 66px); translate: -50% -52%; pointer-events: none; filter: drop-shadow(0 4px 3px rgb(var(--dark) / 0.3)); }
+.flame.behind { z-index: 1; }
+.berries { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.tell { position: absolute; z-index: 5; inset-inline: 0; top: 4px; direction: rtl; font: 600 clamp(21px, 5vw, 27px)/1.25 var(--display); text-align: center; pointer-events: none; }
+
+.panel { position: absolute; z-index: 6; inset-inline: 0; top: 8px; width: min(100%, 420px); margin-inline: auto; direction: rtl; text-align: center; padding: 26px 26px 24px; }
+.panel[hidden], .panel [hidden] { display: none; }
+.panel .rule + .rule { margin-top: 8px; }
+.panel .go-btn { margin-top: 18px; }
+.dare { margin-bottom: 12px; font: 600 21px/1.3 var(--display); }
+.keys { display: none; margin-top: 12px; font-size: 15px; color: var(--card-soft); }
+@media (hover: hover) and (pointer: fine) { .keys { display: block; } }
+.big { font: 600 30px/1 var(--display); }
+.big b { font-size: 76px; }
+#endMore { margin-top: 8px; font-weight: 500; }
+.next { margin-top: 14px; font-size: 16px; color: var(--card-soft); }
+.next b { display: inline-block; min-width: 4.6em; font-variant-numeric: tabular-nums; font-weight: 500; color: var(--card-ink); }
+@media (max-width: 860px) {
+  .play .game { padding-block: calc(var(--edge) + 14px) 84px; }
+  .play h1 { font-size: 29px; }
+  .board { margin-top: 6px; font-size: 16px; }
+  .board b { font-size: 36px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .late .timer b, .gc .stick, .gc.no .stick, .gc.whole .stick, .flame.caught svg, #cost.show { animation: none; }
+  .gc.no .stick { opacity: 0.5; }
+}

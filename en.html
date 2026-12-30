@@ -106,6 +106,7 @@ p { text-wrap: pretty; }
 :root[data-look]:not([data-look='lahgog']) .bar::after { content: ''; position: absolute; z-index: -1; inset: 0; background: color-mix(in srgb, var(--bar) 66%, transparent); }
 .bar a { text-decoration: none; padding-block: 12px; }
 .bar a:hover { text-decoration: underline; }
+.new b { display: inline-block; margin-inline-start: 3px; padding: 2px 9px; border-radius: 11px; background: var(--accent); color: var(--on-accent); font-size: 14px; font-weight: 500; }
 .mark { display: flex; align-items: center; gap: 10px; font-size: 26px; margin-inline-end: auto; }
 .mark img { border-radius: 10px; }
 .wide { display: flex; gap: 28px; }
@@ -506,7 +507,7 @@ body { font-size: 16px; }
     const take = (box) => {
       if (box.width && box.height) taken.push([box.left - area.left - AIR, box.top - area.top - AIR, box.right - area.left + AIR, box.bottom - area.top + AIR]);
     };
-    hero.querySelectorAll('.words > *, .words .get, .words .qr, .phone, .candle, .calc-card, .card, .crest').forEach((el) => {
+    hero.querySelectorAll('.words > *, .words .get, .words .qr, .phone, .candle, .calc-card, .card, .crest, .game').forEach((el) => {
       if (!/^(H1|P)$/.test(el.tagName)) {
         if (!el.matches('.store')) take(el.getBoundingClientRect());
         return;
@@ -593,6 +594,7 @@ body { font-size: 16px; }
       <div class="wrap">
         <a class="mark" href="/"><img src="/icon.svg" alt="" width="36" height="36" />Lahgog</a>
         <nav class="wide" aria-label="Navigation">
+          
           <a href="/hebrew-birthday">Hebrew birthday calculator</a>
           <a href="/collect">Collect birthdays</a>
           <a href="https://lahgog.com/">For business</a>
@@ -602,6 +604,7 @@ body { font-size: 16px; }
         <details class="menu">
           <summary aria-label="Menu"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 7H20M4 12H20M4 17H20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" /></svg></summary>
           <nav aria-label="Menu">
+            
             <a href="/hebrew-birthday">Hebrew birthday calculator</a>
             <a href="/collect">Collect birthdays</a>
             <a href="https://lahgog.com/">For business</a>

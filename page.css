@@ -70,6 +70,7 @@ p { text-wrap: pretty; }
 :root[data-look]:not([data-look='lahgog']) .bar::after { content: ''; position: absolute; z-index: -1; inset: 0; background: color-mix(in srgb, var(--bar) 66%, transparent); }
 .bar a { text-decoration: none; padding-block: 12px; }
 .bar a:hover { text-decoration: underline; }
+.new b { display: inline-block; margin-inline-start: 3px; padding: 2px 9px; border-radius: 11px; background: var(--accent); color: var(--on-accent); font-size: 14px; font-weight: 500; }
 .mark { display: flex; align-items: center; gap: 10px; font-size: 26px; margin-inline-end: auto; }
 .mark img { border-radius: 10px; }
 .wide { display: flex; gap: 28px; }

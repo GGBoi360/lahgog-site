@@ -67,7 +67,7 @@
     const take = (box) => {
       if (box.width && box.height) taken.push([box.left - area.left - AIR, box.top - area.top - AIR, box.right - area.left + AIR, box.bottom - area.top + AIR]);
     };
-    hero.querySelectorAll('.words > *, .words .get, .words .qr, .phone, .candle, .calc-card, .card, .crest').forEach((el) => {
+    hero.querySelectorAll('.words > *, .words .get, .words .qr, .phone, .candle, .calc-card, .card, .crest, .game').forEach((el) => {
       if (!/^(H1|P)$/.test(el.tagName)) {
         if (!el.matches('.store')) take(el.getBoundingClientRect());
         return;
