@@ -22,11 +22,27 @@
     <link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png" />
     <link rel="icon" href="/icon-192.png" sizes="192x192" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <script src="/game-days.442bba98.js"></script>
+    <script>
+      // The day's game is asked for at once, while the page is still being read (game-shell.js uses the same names).
+      (function () {
+        var FILES = {
+          flame: [['/flame-rules.27ded99a.js', '/flame-game.8ad79a36.js'], ['cake-1', 'candles']],
+          choco: [['/choco-rules.21f2757d.js', '/choco-game.59aa90c2.js'], ['pot', 'stove', 'chocolate', 'clock', 'bar', 'wrap', 'lid', 'pralines']],
+        };
+        var asked = /[?&]try=(\w+)/.exec(location.search), days = window.LahgogDays;
+        var files = FILES[asked && FILES[asked[1]] ? asked[1] : days.of(days.now().day)];
+        var small = Math.min(innerWidth, innerHeight) < 700 ? '-s' : '';
+        var ask = function (href, as) { var l = document.createElement('link'); l.rel = 'preload'; l.as = as; l.href = href; document.head.appendChild(l); };
+        files[0].forEach(function (src) { ask(src, 'script'); });
+        files[1].forEach(function (name) { ask('/play/' + name + small + '.webp', 'image'); });
+      })();
+    </script>
     <meta name="theme-color" content="#FFF7F2" />
     <link rel="preload" href="/fonts/fredoka-600.woff" as="font" type="font/woff" crossorigin />
     <link rel="stylesheet" href="/page.5adf426c.css" />
-    <link rel="stylesheet" href="/sub.77995502.css" />
-    <link rel="stylesheet" href="/game.bd9872b2.css" />
+    <link rel="stylesheet" href="/sub.5b809bd9.css" />
+    <link rel="stylesheet" href="/game.324f1e13.css" />
     <script src="/look.c20078b6.js"></script>
   </head>
   <body class="gaming">
@@ -84,7 +100,7 @@
       <section class="part play">
         <div class="arena" id="game">
       <h1 class="sr">המשחק היומי של לחגוג</h1>
-      <canvas id="view" role="img" aria-label="המשחק"></canvas>
+      <div class="g-stage" id="stage"><canvas id="room" aria-hidden="true"></canvas><canvas id="view" role="img" aria-label="המשחק"></canvas></div>
       <div class="g-hud" id="hud" hidden>
         <p class="g-points"><b id="points">0</b><span>נקודות</span><i id="times" hidden></i></p>
         <p class="g-time" id="time"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="35"/><circle id="ring" cx="40" cy="40" r="35" pathLength="100"/></svg><b id="clock">30</b><span class="sr">שניות</span></p>
@@ -144,7 +160,7 @@
           <li hidden>
             <div class="g-demo g-later" aria-hidden="true"><figure><i class="g-ember"></i><b>4</b><b>9</b></figure><figure><i class="g-clock"></i></figure><figure><i class="g-finger">להחזיק</i></figure></div>
             <h3>10 שלבים, וכל אחד אחר</h3>
-            <p>הלהבה צועקת מספרים, השעון ממהר או מתעצל, ופעם אחת לוחצים ומחזיקים.</p>
+            <p>הלהבה צועקת מספרים, השעון ממהר, הזמן נעצר, ולפעמים לוחצים ומחזיקים. בכל פעם אלה שלבים אחרים.</p>
           </li>
         </ol>
         <div class="g-pages" id="pages" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -234,7 +250,6 @@
     <script src="/signs.8572a23d.js"></script>
     <script src="/sub-art.9f427d9f.js"></script>
     <script src="/sub.f0284eda.js"></script>
-    <script src="/game-days.01532889.js"></script>
-    <script src="/game-shell.e834f0c8.js"></script>
+    <script src="/game-shell.9599056a.js"></script>
   </body>
 </html>
