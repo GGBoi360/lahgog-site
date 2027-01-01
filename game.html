@@ -29,7 +29,7 @@
         var FILES = {
           flame: [['/flame-rules.27ded99a.js', '/flame-game.8ad79a36.js'], ['cake-1', 'candles']],
           choco: [['/choco-rules.cbee8b19.js', '/choco-game.bc218c31.js'], ['pot', 'stove', 'chocolate', 'clock', 'bar', 'wrap', 'lid', 'pralines']],
-          stars: [['/stars-map.cbad893d.js', '/stars-rules.61891acc.js', '/stars-game.3d2de148.js'], ['garden']],
+          stars: [['/stars-map.cbad893d.js', '/stars-rules.61891acc.js', '/stars-game.1caa5c4f.js'], ['garden']],
         };
         var asked = /[?&]try=(\w+)/.exec(location.search), days = window.LahgogDays;
         var files = FILES[asked && FILES[asked[1]] ? asked[1] : days.of(days.now().day)];
@@ -43,7 +43,7 @@
     <link rel="preload" href="/fonts/fredoka-600.woff" as="font" type="font/woff" crossorigin />
     <link rel="stylesheet" href="/page.5adf426c.css" />
     <link rel="stylesheet" href="/sub.5b809bd9.css" />
-    <link rel="stylesheet" href="/game.0690e9bc.css" />
+    <link rel="stylesheet" href="/game.4e6a1554.css" />
     <script src="/look.c20078b6.js"></script>
   </head>
   <body class="gaming">
@@ -219,7 +219,7 @@
           <p class="g-record" id="record" hidden>שיא חדש שלכם!</p>
           <dl id="stats"></dl>
           <button class="g-play" id="share" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.300 10.800 15.700 6.700M8.300 13.200 15.700 17.300"/><circle cx="6" cy="12" r="2.700"/><circle cx="18" cy="5.500" r="2.700"/><circle cx="18" cy="18.500" r="2.700"/></svg>לשתף</button>
-          <div class="g-links-of"><button type="button" id="whatsapp">וואטסאפ</button><button type="button" id="copy">להעתיק</button><button type="button" id="more" hidden>עוד ניסיון</button></div>
+          <div class="g-links-of"><button type="button" id="whatsapp">וואטסאפ</button><button type="button" id="copy">להעתיק</button><button type="button" id="more" hidden>עוד ניסיון</button><a href="/sandbox" id="menu" hidden>משחק אחר</a></div>
           <p class="g-next">המשחק הבא בעוד <b id="next" dir="ltr">0:00:00</b></p>
         </div>
         <div class="table-side" id="endTable"></div>
@@ -268,6 +268,6 @@
     <script src="/signs.8572a23d.js"></script>
     <script src="/sub-art.9f427d9f.js"></script>
     <script src="/sub.f0284eda.js"></script>
-    <script src="/game-shell.ff66dd74.js"></script>
+    <script src="/game-shell.7242289a.js"></script>
   </body>
 </html>
