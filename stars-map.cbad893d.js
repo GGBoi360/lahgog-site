@@ -1,0 +1,47 @@
+/* eslint-disable */ // Written by tools/pages.mjs from content/app/stars-map.js: change it there.
+// Where each thing is in play/garden.webp: x, y, width and height in its dots (1.5 to a step), its foot in steps, and its outline in
+// squares of 8 steps, a row after a row. Written by tools/cakes.mjs garden.
+(function (root) {
+  'use strict';
+  root.LahgogGarden = {
+    star: [759, 1557, 87, 84, 29, 30, '10 38 fe fe 7c 7c 6c'],
+    cookie: [1133, 1557, 72, 55, 24, 21, '78 fc fc fc 00'],
+    cookieStar: [1054, 1557, 75, 60, 27, 22, '20 7c fc 7c 20'],
+    giftRed: [179, 1041, 255, 290, 85, 143, '01fc00 fffff8 fffff8 fffff8 fffff8 fffff8 fffff8 fffff8 fffff8 fffff8 fffff8 fffff8 fffff8 fffff8 fffff8 fffff8 fffff8 7ffff0 7ffff0 7ffff0 7ffff0 7ffff0 7ffff0 7ffff0 000000'],
+    giftBlue: [438, 1041, 255, 290, 85, 143, '01fc00 fffff8 fffff8 fffff8 fffff8 fffff8 fffff8 fffff8 fffff8 fffff8 fffff8 fffff8 fffff8 fffff8 fffff8 fffff8 fffff8 7ffff0 7ffff0 7ffff0 7ffff0 7ffff0 7ffff0 7ffff0 000000'],
+    giftMint: [1773, 1041, 159, 215, 53, 112, '0c80 fff8 fff8 fff8 fff8 fff8 fff8 fff8 fff8 fff8 fff8 fff8 7ff8 7ff8 7ff8 7ff8 7ff8 7ff8'],
+    giftViolet: [922, 1341, 177, 177, 59, 83, 'fffc fffe fffe fffe fffe fffe fffe fffe fffe fffe fffe 7ffc 7ffc 7ffc 7ffc'],
+    giftPeach: [0, 1341, 131, 212, 44, 117, '1b0 ffc ffe ffe ffe ffe ffe ffe ffe ffe ffe 7fc 7fc 7fc 7fc 7fc 7fc 7fc'],
+    balloonsA: [421, 626, 285, 363, 94, 231, '007c00 00ff00 01ff80 01fff0 03fffc 0ffffc 3ffffe 7ffffe 7fffff ffffff ffffff fffffe fff7fe fff7fc 7fe1f8 3fc000 1f8000 010000 000000 008200 000000 004000 000400 000000 002000 000000 003800 003c00 003c00 003c00 000000'],
+    balloonsB: [710, 626, 285, 363, 94, 231, '007c00 00ff00 01ff80 01fff0 03fffc 0ffffc 3ffffe 7ffffe 7fffff ffffff ffffff fffffe fff7fe fff7fc 7fe1f8 3fc000 1f8000 010000 000000 008200 000000 004000 000400 000000 002000 000000 003800 003c00 003c00 003c00 000000'],
+    balloonsDots: [1516, 0, 323, 411, 107, 262, '001f000 007fc00 00ffe00 00ffe00 01ffff0 01ffff8 0fffffc 3fffffc 7fffffe 7fffffe ffffffe ffffffe ffffffe ffffffc fffdffc 7ffdff8 7ff47e0 3ff4200 1fe4000 0784400 0004000 0044000 0004000 0024000 0005000 0004000 0010000 0002000 0008000 0000000 001e000 001f000 001f000 001e000 0000000'],
+    balloonsStar: [0, 626, 323, 411, 107, 262, '001f000 007fc00 00ffe00 00ffe00 01ffff0 01ffff8 0fffffc 3fffffc 7fffffe 7fffffe ffffffe ffffffe ffffffe ffffffc fffdffc 7ffdff8 7ff47e0 3ff4200 1fe4000 0784400 0004000 0044000 0004000 0024000 0005000 0004000 0010000 0002000 0008000 0000000 001e000 001f000 001f000 001e000 0000000'],
+    bush: [697, 1041, 376, 258, 123, 112, '0000a000 000fc800 001ff000 00fff800 01fffdb0 07fffff8 1ffffffc 7ffffffe 7ffffffc 7ffffffc fffffffe fffffffe fffffffc 7ffffffc 7ffffff8 3fffffec 07ffff80 01ffffc0 03ffffc0 00387e00 002c7000 00000000'],
+    bushPink: [1077, 1041, 363, 256, 121, 113, '00010000 00030000 001ff000 007ff800 00fffd00 05ffffe0 3ffffff8 1ffffff0 3ffffff8 fffffff8 7ffffffc 7ffffffc fffffff8 3ffffff8 3ffffff0 3ffffff0 1fffffa0 03ffffc0 00fdff00 00b87e00 00005c00 00000000'],
+    tree: [598, 0, 419, 468, 142, 283, '0001b0000 0009fc000 000bfe000 003fff400 005fffc00 00ffffe00 00fffff00 00fffff00 03fffffc0 07fffffc0 0ffffffe0 0fffffff0 1fffffff8 1fffffffc 3fffffffc 5fffffffc 1fffffffc 1fffffffe 1fffffffc 1fffffff8 1fffffff0 2ffffffc0 03fffffe0 03ffffe80 01ffffd00 003fff800 003fffc00 007fffc00 007fffc00 007fffc00 007fffc00 003fffc00 001fff800 001fff000 001fff000 000fff000 000ffe000 0007fc000 0001f0000'],
+    flowerGold: [850, 1557, 66, 67, 22, 22, '30 78 f8 f8 78 00'],
+    flowerWhite: [920, 1557, 63, 64, 21, 21, '20 f8 f8 78 70 00'],
+    flowerPink: [987, 1557, 63, 64, 21, 21, '20 f8 f8 78 70 00'],
+    mushrooms: [432, 1341, 241, 188, 73, 101, '07c000 1ff000 3ffc00 7ffc00 7ffe00 fffe00 fffe00 fffe00 ffffc0 7fffe0 3ffff0 1ffff0 07eff0 07cfe0 0007c0 000100'],
+    mushroomsStar: [677, 1341, 241, 188, 73, 101, '07c000 1ff000 3ffc00 7ffc00 7ffe00 fffe00 fffe00 fffe00 ffffc0 7fffe0 3ffff0 1ffff0 07eff0 07cfe0 0007c0 000100'],
+    cat: [1654, 626, 229, 323, 60, 169, '00800 00800 01800 03800 07c00 1ff00 1ff00 3ff80 3ff80 7ffc0 3ff80 3ff80 1ff00 3ff80 3ff80 7ffc0 7ffc0 7ffc0 7fff0 ffffc ffffe fffe6 7ffc6 7ffce 1fffc 0eff8 00fc0'],
+    teddy: [1581, 1041, 188, 234, 63, 117, '3ff8 3ffc 3ff8 1ff8 3ff8 3ff8 1ff8 1ff8 fffe ffff ffff fffe 7ffc 1ff8 1ff8 3ffc 3c7c 3c7c 3c38 0000'],
+    gnome: [1444, 1041, 133, 236, 44, 126, '000 0c0 0e0 0e0 1f0 1f8 7fc 7fc 7fc 7fc 3f8 7fc 7fc ffe ffe 7fc 7fc 3f8 3f8 110'],
+    duck: [614, 1557, 141, 89, 49, 50, '380 7e0 ff8 3fe 3fe 3fc 1f8 000'],
+    table: [1021, 0, 491, 441, 162, 182, '0001ff80000 000ffff8000 003ffffe000 00ffffff000 01ffffffc00 03ffffffc00 07ffffffe00 07fffffff00 0ffffffff00 0ffffffff80 0ffffffff80 1ffffffff80 1ffffffff80 1ffffffffc0 3ffffffffc0 3ffffffffc0 3ffffffffe0 7ffffffffe0 7ffffffffe0 7ffffffffe0 ffffffffff0 ffffffffff0 7fffffffff0 7fffffffff8 7fffffffff8 7fffffffff0 fffffffffc0 7ffffffffc0 1ffffffffc0 07fffffffc0 07fffffff80 07ffffff000 039fffff000 000fffff000 000fff80000 00070f00000 00000600000'],
+    jar: [0, 1041, 175, 296, 58, 162, '0fc0 1ff0 3ff8 7ff8 7ff8 7ff8 7ff8 3ff8 7ff8 7ff8 7ffc 7ff8 7ffc 7ffc 7ff8 7ffc 7ffc 7ff8 7ffc 7ffc 7ff8 3ff0 1dc0 0080 0000'],
+    plate: [135, 1341, 293, 200, 98, 77, '00ff000 07ffe00 1ffff80 3ffffc0 7ffffe0 7fffff0 ffffff0 ffffff0 ffffff0 ffffff0 ffffff0 7ffffe0 3ffffe0 1ffffc0 0ffff00 03ffc00 001c000'],
+    lantern: [1656, 1341, 119, 166, 40, 92, '0c0 120 3f0 7f8 7f8 ffc ffc ffc 7f8 7f0 7f8 7f8 3f0 1e0'],
+    lanternRose: [129, 1557, 108, 150, 36, 83, '1c0 1c0 3e0 7f0 7f0 ff8 ff8 ff0 7f0 7f0 7f0 3e0 000'],
+    tent: [0, 0, 594, 622, 198, 291, '0000002000000 0000066000000 0000024000000 0000034000000 0000016000000 000001e000000 000000c000000 000001c000000 000003e000000 000003f000000 000007f000000 00000ff800000 00001ffc00000 00001ffe00000 00003fff00000 00007fff00000 0000ffff80000 0001ffffc0000 0001ffffe0000 0003fffff0000 0007fffff8000 000ffffff8000 001ffffffc000 003ffffffe000 003fffffff000 007fffffff800 00ffffffff800 01ffffffffc00 03ffffffffe00 03fffffffff00 07fffffffff80 0ffffffffff80 1ffffffffffc0 3ffffffffffe0 7fffffffffff0 7fffffffffff8 ffffffffffff8 7fffffffffff0 3fffffffffff0 1ffffffffffe0 0ffffffffffc0 0ffffffffff80 07fffffffff00 03ffffffffe00 01ffffffffc00 00ffffffffc00 007fffffff800 003fffffff000 003ffffffe000 001ffffffe000 001ffffffe000 0003000030000'],
+    pond: [999, 626, 651, 343, 210, 120, '00003fc0000000 00007fffc00000 001bffffe00000 007ffffff80000 03ffffffffb000 07fffffffff800 1fffffffffff80 3ffffffffffff0 7ffffffffffff8 fffffffffffffc fffffffffffffc 7ffffffffffffc fffffffffffffc 7ffffffffffffc 3ffffffffffffc 3ffffffffffffc 3ffffffffffff8 1fffffffffffe0 0fffffffffff80 0fffffffffff80 0fffffffffff00 0ffffffffffe00 07fffffffffc00 03fffffffff800 00ffffffffe000 00ffffffffc000 007ffffffc0000 0007ffdfe00000 00001000000000'],
+    pouf: [1103, 1341, 213, 167, 71, 77, '01e00 1ffe0 3ffe0 7fff8 ffff8 ffffc ffffc ffffc ffffc ffff8 7fff8 3ffe0 1ffc0 01e00'],
+    poufBlue: [1320, 1341, 213, 167, 71, 77, '01e00 1ffe0 3ffe0 7fff8 ffff8 ffffc ffffc ffffc ffffc ffff8 7fff8 3ffe0 1ffc0 01e00'],
+    beachBall: [1779, 1341, 156, 156, 52, 90, '0f80 3fe0 7ff0 7ff0 fff8 fff8 fff8 fff8 fff8 7ff0 7ff0 3fe0 0f80'],
+    macarons: [1537, 1341, 115, 167, 37, 96, '3c0 7f0 ff0 ff0 ff0 7f8 7f8 7f8 7f8 ff8 ff8 7f8 7f0 1e0'],
+    cup: [241, 1557, 149, 142, 50, 77, '0600 1f80 1fc0 7fc0 fff0 ffe0 7fe0 7ff0 3fc0 1fc0 1f80 0700'],
+    hat: [0, 1557, 125, 156, 42, 76, '0c0 0c0 0c0 0c0 1e0 1e0 3f0 7f8 7fc ffc ffc 7f8 1e0'],
+    post: [327, 626, 90, 399, 30, 248, '18 38 38 10 18 18 18 18 18 18 18 18 18 18 18 18 18 18 18 18 18 18 18 18 18 18 18 7c fe fe fe fe 7c 00'],
+    stones: [394, 1557, 216, 108, 73, 26, '3e000 7f000 ff1f0 ff3f8 7e3fc 005f8 01f00 03f00 01e00'],
+  };
+})(typeof window === 'undefined' ? globalThis : window);

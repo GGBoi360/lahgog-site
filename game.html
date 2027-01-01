@@ -22,13 +22,14 @@
     <link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png" />
     <link rel="icon" href="/icon-192.png" sizes="192x192" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <script src="/game-days.442bba98.js"></script>
+    <script src="/game-days.0044ec79.js"></script>
     <script>
       // The day's game is asked for at once, while the page is still being read (game-shell.js uses the same names).
       (function () {
         var FILES = {
           flame: [['/flame-rules.27ded99a.js', '/flame-game.8ad79a36.js'], ['cake-1', 'candles']],
           choco: [['/choco-rules.cbee8b19.js', '/choco-game.bc218c31.js'], ['pot', 'stove', 'chocolate', 'clock', 'bar', 'wrap', 'lid', 'pralines']],
+          stars: [['/stars-map.cbad893d.js', '/stars-rules.61891acc.js', '/stars-game.3d2de148.js'], ['garden']],
         };
         var asked = /[?&]try=(\w+)/.exec(location.search), days = window.LahgogDays;
         var files = FILES[asked && FILES[asked[1]] ? asked[1] : days.of(days.now().day)];
@@ -42,7 +43,7 @@
     <link rel="preload" href="/fonts/fredoka-600.woff" as="font" type="font/woff" crossorigin />
     <link rel="stylesheet" href="/page.5adf426c.css" />
     <link rel="stylesheet" href="/sub.5b809bd9.css" />
-    <link rel="stylesheet" href="/game.324f1e13.css" />
+    <link rel="stylesheet" href="/game.0690e9bc.css" />
     <script src="/look.c20078b6.js"></script>
   </head>
   <body class="gaming">
@@ -163,9 +164,26 @@
             <p>הלהבה צועקת מספרים, השעון ממהר, הזמן נעצר, ולפעמים לוחצים ומחזיקים. בכל פעם אלה שלבים אחרים.</p>
           </li>
         </ol>
+        <ol data-steps="stars" hidden>
+          <li>
+            <div class="g-demo g-hides" aria-hidden="true"><i data-thing="star"></i><i data-thing="bushPink"></i><i class="g-tapped"></i></div>
+            <h3>מוצאים את הכוכבים</h3>
+            <p>במסיבה בגינה מתחבאים 10 כוכבים. לוחצים על כל אחד שרואים.</p>
+          </li>
+          <li hidden>
+            <div class="g-demo g-places" aria-hidden="true"><i data-thing="balloonsStar"></i><i data-thing="mushroomsStar"></i><i data-thing="flowerGold"></i><i data-thing="star"></i><i data-thing="flowerGold"></i></div>
+            <h3>כל אחד מתחבא אחרת</h3>
+            <p>מאחורי מתנה, בין הפרחים, על בלון, במים, ואפילו בין הגחליליות.</p>
+          </li>
+          <li hidden>
+            <div class="g-demo g-runs" aria-hidden="true"><b>0:42</b><b>0:45</b><em>לא כאן</em></div>
+            <h3>השעון רץ</h3>
+            <p>לחיצה במקום לא נכון מוסיפה 3 שניות, ורמז מוסיף 10. מי שמוצא מהר מקבל יותר נקודות.</p>
+          </li>
+        </ol>
         <div class="g-pages" id="pages" aria-hidden="true"><i></i><i></i><i></i></div>
         <button class="g-play" id="nextStep" type="button">הלאה</button>
-        <p class="g-keys"><span data-keys="flame">במקלדת: לוחצים על המקש שכתוב ליד הנר.</span><span data-keys="choco">במקלדת: רווח.</span></p>
+        <p class="g-keys"><span data-keys="flame">במקלדת: לוחצים על המקש שכתוב ליד הנר.</span><span data-keys="choco">במקלדת: רווח.</span><span data-keys="stars">במקלדת: חצים ורווח.</span></p>
       </section>
 
       <section class="g-screen g-broken" id="broken" hidden>
@@ -250,6 +268,6 @@
     <script src="/signs.8572a23d.js"></script>
     <script src="/sub-art.9f427d9f.js"></script>
     <script src="/sub.f0284eda.js"></script>
-    <script src="/game-shell.b1b2a8b8.js"></script>
+    <script src="/game-shell.ff66dd74.js"></script>
   </body>
 </html>
