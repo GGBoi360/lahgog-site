@@ -5,7 +5,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>המשחק היומי של לחגוג</title>
-    <meta name="description" content="משחק קצר אחד ביום, אותו משחק לכולם: תופסים את הלהבה, או מורידים את השוקולד מהאש בדיוק בזמן. וטבלה של היום." />
+    <meta name="description" content="משחק קצר אחד ביום, אותו משחק לכולם: מוצאים כוכבים נסתרים, תופסים את הלהבה, או מורידים את השוקולד מהאש בדיוק בזמן. וטבלה של היום." />
     <link rel="canonical" href="https://lahgog.app/game" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="לחגוג" />
@@ -22,14 +22,14 @@
     <link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png" />
     <link rel="icon" href="/icon-192.png" sizes="192x192" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <script src="/game-days.0044ec79.js"></script>
+    <script src="/game-days.e9a10bf3.js"></script>
     <script>
       // The day's game is asked for at once, while the page is still being read (game-shell.js uses the same names).
       (function () {
         var FILES = {
           flame: [['/flame-rules.27ded99a.js', '/flame-game.8ad79a36.js'], ['cake-1', 'candles']],
           choco: [['/choco-rules.cbee8b19.js', '/choco-game.bc218c31.js'], ['pot', 'stove', 'chocolate', 'clock', 'bar', 'wrap', 'lid', 'pralines']],
-          stars: [['/stars-map.cbad893d.js', '/stars-rules.7c005478.js', '/stars-game.a10317df.js'], ['garden']],
+          stars: [['/stars-map.eb5e69de.js', '/stars-rules.5fda7d83.js', '/stars-game.7311eb65.js'], ['garden']],
         };
         var asked = /[?&]try=(\w+)/.exec(location.search), days = window.LahgogDays;
         var files = FILES[asked && FILES[asked[1]] ? asked[1] : days.of(days.now().day)];
@@ -43,7 +43,7 @@
     <link rel="preload" href="/fonts/fredoka-600.woff" as="font" type="font/woff" crossorigin />
     <link rel="stylesheet" href="/page.5adf426c.css" />
     <link rel="stylesheet" href="/sub.5b809bd9.css" />
-    <link rel="stylesheet" href="/game.c461be7e.css" />
+    <link rel="stylesheet" href="/game.b09f94f5.css" />
     <script src="/look.c20078b6.js"></script>
   </head>
   <body class="gaming">
@@ -232,11 +232,12 @@
 
       <div class="g-ranks" id="ranks">
         <h2 id="boardTitle">הטבלה של היום</h2>
+        <div class="g-when" role="group" aria-label="איזו טבלה"><button type="button" id="byDay" aria-pressed="true">היום</button><button type="button" id="byBest" aria-pressed="false">כל הזמנים</button></div>
         <form id="nameForm" novalidate hidden>
           <label for="nick">כינוי לטבלה</label>
           <div><input id="nick" type="text" maxlength="16" autocomplete="nickname" /><button type="submit" id="send">להיכנס לטבלה</button></div>
           <p class="g-wrong" id="nameError" role="alert" hidden></p>
-          <p class="g-hint">כולם רואים אותו. עדיף כינוי ולא שם מלא. <a href="/privacy#games">פרטיות</a></p>
+          <p class="g-hint">כולם רואים אותו, גם בטבלה של כל הזמנים. עדיף כינוי ולא שם מלא. <a href="/privacy#games">פרטיות</a></p>
         </form>
         <ol id="rows"></ol>
         <p class="g-empty" id="empty" hidden></p>
@@ -268,6 +269,6 @@
     <script src="/signs.8572a23d.js"></script>
     <script src="/sub-art.9f427d9f.js"></script>
     <script src="/sub.f0284eda.js"></script>
-    <script src="/game-shell.a82a699a.js"></script>
+    <script src="/game-shell.628baf4e.js"></script>
   </body>
 </html>
