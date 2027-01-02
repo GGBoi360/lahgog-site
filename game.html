@@ -22,7 +22,7 @@
     <link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png" />
     <link rel="icon" href="/icon-192.png" sizes="192x192" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <script src="/game-days.e9a10bf3.js"></script>
+    <script src="/game-days.66d6f383.js"></script>
     <script>
       // The day's game is asked for at once, while the page is still being read (game-shell.js uses the same names).
       (function () {
@@ -30,6 +30,7 @@
           flame: [['/flame-rules.27ded99a.js', '/flame-game.8ad79a36.js'], ['cake-1', 'candles']],
           choco: [['/choco-rules.cbee8b19.js', '/choco-game.bc218c31.js'], ['pot', 'stove', 'chocolate', 'clock', 'bar', 'wrap', 'lid', 'pralines']],
           stars: [['/stars-map.eb5e69de.js', '/stars-rules.5fda7d83.js', '/stars-game.7311eb65.js'], ['garden']],
+          forest: [['/game-sprites.f8bc1144.js', '/forest-map.ed1ffd79.js', '/forest-rules.d20e7934.js', '/forest-game.7a611992.js'], ['forest']],
         };
         var asked = /[?&]try=(\w+)/.exec(location.search), days = window.LahgogDays;
         var files = FILES[asked && FILES[asked[1]] ? asked[1] : days.of(days.now().day)];
@@ -43,7 +44,7 @@
     <link rel="preload" href="/fonts/fredoka-600.woff" as="font" type="font/woff" crossorigin />
     <link rel="stylesheet" href="/page.5adf426c.css" />
     <link rel="stylesheet" href="/sub.5b809bd9.css" />
-    <link rel="stylesheet" href="/game.b09f94f5.css" />
+    <link rel="stylesheet" href="/game.937449d8.css" />
     <script src="/look.c20078b6.js"></script>
   </head>
   <body class="gaming">
@@ -181,9 +182,26 @@
             <p>יש לכם דקה וחצי. מצאתם את כל ה-10? מקבלים עוד שניות ועוברים לגינה הבאה. לחיצה במקום לא נכון עולה 3 שניות, ורמז 10.</p>
           </li>
         </ol>
+        <ol data-steps="forest" hidden>
+          <li>
+            <div class="g-demo g-hop" aria-hidden="true"><i data-wood="hogUp"></i><i data-wood="cake3"></i><i class="g-tapped"></i></div>
+            <h3>מביאים את העוגה למסיבה</h3>
+            <p>לחיצה היא קפיצה קדימה. החלקה עם האצבע היא קפיצה הצידה או אחורה.</p>
+          </li>
+          <li hidden>
+            <div class="g-demo g-rush" aria-hidden="true"><i data-wood="boar0"></i><i data-wood="fox0"></i></div>
+            <h3>כולם ממהרים למסיבה</h3>
+            <p>לא להיתקע באורחים, ולא ליפול לנחל: שם קופצים רק על מה שצף. וגם לא לעמוד במקום, כי הלילה בא מאחור.</p>
+          </li>
+          <li hidden>
+            <div class="g-demo g-tiers" aria-hidden="true"><i data-wood="cake3"></i><i data-wood="cake2"></i><i data-wood="cake1"></i></div>
+            <h3>לעוגה שלוש קומות</h3>
+            <p>כל מכה מפילה קומה. מי שמגיע לשלב הבא מקבל קומה בחזרה.</p>
+          </li>
+        </ol>
         <div class="g-pages" id="pages" aria-hidden="true"><i></i><i></i><i></i></div>
         <button class="g-play" id="nextStep" type="button">הלאה</button>
-        <p class="g-keys"><span data-keys="flame">במקלדת: לוחצים על המקש שכתוב ליד הנר.</span><span data-keys="choco">במקלדת: רווח.</span><span data-keys="stars">במקלדת: חצים ורווח.</span></p>
+        <p class="g-keys"><span data-keys="flame">במקלדת: לוחצים על המקש שכתוב ליד הנר.</span><span data-keys="choco">במקלדת: רווח.</span><span data-keys="stars">במקלדת: חצים ורווח.</span><span data-keys="forest">במקלדת: חצים.</span></p>
       </section>
 
       <section class="g-screen g-broken" id="broken" hidden>
@@ -269,6 +287,6 @@
     <script src="/signs.8572a23d.js"></script>
     <script src="/sub-art.9f427d9f.js"></script>
     <script src="/sub.f0284eda.js"></script>
-    <script src="/game-shell.628baf4e.js"></script>
+    <script src="/game-shell.3fa16043.js"></script>
   </body>
 </html>

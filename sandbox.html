@@ -30,12 +30,16 @@
       <a href="/game?try=choco"><img src="/play/pot-s.webp" alt="" />שוקולד בול</a>
       <a href="/game?try=choco&amp;all"><img src="/play/clock-s.webp" alt="" />שוקולד, כל 20 השלבים</a>
       <a href="/game?try=stars"><i id="tent"></i>כוכבים נסתרים</a>
+      <a href="/game?try=forest"><i id="hog"></i>הקיפוד והעוגה</a>
     </main>
     <small>בלי הגבלה. שום תוצאה לא נשמרת ולא נכנסת לטבלה.</small>
     <script src="/stars-map.eb5e69de.js"></script>
+    <script src="/forest-map.ed1ffd79.js"></script>
     <script>
-      var at = window.LahgogGarden.tent, k = 150 / at[3], el = document.getElementById('tent');
-      el.style.cssText = 'width:' + at[2] * k + 'px;background:url(/play/garden-s.webp) ' + -at[0] * k + 'px ' + -at[1] * k + 'px / ' + 2000 * k + 'px auto no-repeat';
+      [['tent', window.LahgogGarden.tent, 'garden', 150], ['hog', window.LahgogWood.hogDown, 'forest', 130]].forEach(function (one) {
+        var at = one[1], k = one[3] / at[3];
+        document.getElementById(one[0]).style.cssText = 'width:' + at[2] * k + 'px;height:' + one[3] + 'px;background:url(/play/' + one[2] + '-s.webp) ' + -at[0] * k + 'px ' + -at[1] * k + 'px / ' + 2000 * k + 'px auto no-repeat';
+      });
     </script>
   </body>
 </html>
