@@ -29,7 +29,7 @@
         var FILES = {
           flame: [['/flame-rules.27ded99a.js', '/flame-game.8ad79a36.js'], ['cake-1', 'candles']],
           choco: [['/choco-rules.cbee8b19.js', '/choco-game.bc218c31.js'], ['pot', 'stove', 'chocolate', 'clock', 'bar', 'wrap', 'lid', 'pralines']],
-          stars: [['/stars-map.cbad893d.js', '/stars-rules.e64a222c.js', '/stars-game.65bf87f4.js'], ['garden']],
+          stars: [['/stars-map.cbad893d.js', '/stars-rules.39ab34a4.js', '/stars-game.f0bda5b4.js'], ['garden']],
         };
         var asked = /[?&]try=(\w+)/.exec(location.search), days = window.LahgogDays;
         var files = FILES[asked && FILES[asked[1]] ? asked[1] : days.of(days.now().day)];
@@ -168,7 +168,7 @@
           <li>
             <div class="g-demo g-hides" aria-hidden="true"><i data-thing="star"></i><i data-thing="bushPink"></i><i class="g-tapped"></i></div>
             <h3>מוצאים את הכוכבים</h3>
-            <p>בכל גינה מתחבאים כוכבים זהובים. לוחצים על כל אחד שרואים.</p>
+            <p>בכל גינה מתחבאים 10 כוכבים זהובים. לוחצים על כל אחד שרואים.</p>
           </li>
           <li hidden>
             <div class="g-demo g-places" aria-hidden="true"><i data-thing="balloonsStar"></i><i data-thing="mushroomsStar"></i><i data-thing="flowerGold"></i><i data-thing="star"></i><i data-thing="flowerGold"></i></div>
@@ -176,9 +176,9 @@
             <p>מאחורי מתנה, בין הפרחים, על בלון, במים, ואפילו בין הגחליליות.</p>
           </li>
           <li hidden>
-            <div class="g-demo g-runs" aria-hidden="true"><b>0:08</b><b>0:33</b><em>כל הכוכבים!</em></div>
+            <div class="g-demo g-runs" aria-hidden="true"><b>0:08</b><b>1:08</b><em>כל הכוכבים!</em></div>
             <h3>לפני שנגמר הזמן</h3>
-            <p>יש לכם דקה. מצאתם את כולם? מקבלים עוד שניות ועוברים לגינה הבאה. לחיצה במקום לא נכון עולה 3 שניות, ורמז 10.</p>
+            <p>יש לכם דקה וחצי. מצאתם את כל ה-10? מקבלים עוד שניות ועוברים לגינה הבאה. לחיצה במקום לא נכון עולה 3 שניות, ורמז 10.</p>
           </li>
         </ol>
         <div class="g-pages" id="pages" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -268,6 +268,6 @@
     <script src="/signs.8572a23d.js"></script>
     <script src="/sub-art.9f427d9f.js"></script>
     <script src="/sub.f0284eda.js"></script>
-    <script src="/game-shell.d91fbf7b.js"></script>
+    <script src="/game-shell.71f305e5.js"></script>
   </body>
 </html>
